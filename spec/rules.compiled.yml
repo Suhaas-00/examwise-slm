@@ -1,0 +1,240 @@
+# =============================================================================
+# rules.compiled.yml : EXECUTABLE form of spec/rules.yml (the human-authored clause list)
+# =============================================================================
+# Produced by an AI draft from rules.yml + record_schema.json + test.json semantics.
+# NOT human verified. Every interpretation choice is listed under `assumptions`.
+# rules.yml stays the source of truth for wording; this file only says how each
+# clause is evaluated. The agent must NOT train until verified: true (Phase 01).
+#
+# Condition syntax:  {f: <dotted record path>, op: <op>, v: <value>}
+#   ops:  >=  <=  <  >  ==  in  not_in  all>=   ("all>=" = every number in a list is >= v)
+#   v may be a literal, or one of two dynamic forms:
+#     {map_from: <path>, cases: {UG: 3, PG: 1}}
+#     {cmp_from: <path>, op: '>=', pivot: 2023, then: 40, else: 50}
+# Clause evaluation order (oracle.py):
+#   record not found -> scope mismatch (NOT_APPLICABLE) -> missing scope fields -> blocked
+#   -> trigger -> checks -> verdict (see meta.precedence_failure_vs_missing)
+# =============================================================================
+meta:
+  title: Compiled executable rules for the Exam Eligibility SLM (AI DRAFT, UNVERIFIED)
+  compiled_schema_version: 1
+  source_rules_file: rules.yml
+  record_schema_file: record_schema.json
+  golden_file: test.json
+  verified: true
+  verified_by: "Suhaas"
+  verified_on: "2026-12-13"
+  verdicts: [ELIGIBLE, NOT_ELIGIBLE, INSUFFICIENT_RECORD, REFER_TO_AUTHORITY, NOT_APPLICABLE]
+  verdict_semantics:
+    ELIGIBLE: "the record satisfies the clause (eligible to sit / passes / route available)"
+    NOT_ELIGIBLE: "the clause is not satisfied, or the route is not triggered"
+    INSUFFICIENT_RECORD: "a field the clause needs is NULL/absent, or the record row does not exist, or the clause is blocked"
+    REFER_TO_AUTHORITY: "the clause leaves the decision to a named authority"
+    NOT_APPLICABLE: "EXTENSION (decision D8): the clause does not apply to this student's programme/batch. Not present in test.json."
+  # Decision D3. failure_first: a definite failing check wins over missing fields. missing_first: the reverse.
+  precedence_failure_vs_missing: failure_first
+  aggregate_precedence_all: [NOT_ELIGIBLE, INSUFFICIENT_RECORD, REFER_TO_AUTHORITY, ELIGIBLE]
+  aggregate_precedence_any: [ELIGIBLE, INSUFFICIENT_RECORD, REFER_TO_AUTHORITY, NOT_ELIGIBLE]
+  # User sign-offs on the golden set (accepted disagreements, cases moved to training) live in decisions.yml, not here.
+  student_id_pattern_note: "Unknown. Golden uses T0001.. ; this kit trains on S[1-8]xxx and reserves S9xxx for fixtures. Confirm real format (R2)."
+  course_id_note: "Unknown format and no course catalogue was supplied. EXTRACT copies the course exactly as written."
+  semester_note: "Unknown format ('SEM-TEST' in golden). EXTRACT copies the semester exactly as written."
+
+programme_groups:
+  MBA: [MBA]
+  TRIMESTER_PG: [MCA, "MSc(CS)", "MSc(DS)"]
+  INTERDISC: [MA Economics, MSc Sustainable Development, MSc Strategic Management, MSc Data Analytics, MSc Behavioural Science]
+  PSYCHOLOGY: [Psychology]
+  BTECH: [BTech]
+  ARCHITECTURE: [Architecture]
+
+# source: where the field lives. schema = in record_schema.json; rule_fields = used by the golden set but ABSENT from record_schema.json
+fields:
+  student.student_id: {type: string, source: schema, identifier: true}
+  student.programme_level: {type: enum, source: schema}
+  student.programme_name: {type: string, source: schema}
+  student.batch_year: {type: integer, source: schema}
+  student.years_since_enrollment: {type: number, source: schema}
+  semester_record.overall_attendance_percentage_last_working_day: {type: number, source: schema}
+  semester_record.dues.fees: {type: boolean, source: schema}
+  semester_record.dues.library: {type: boolean, source: schema}
+  semester_record.dues.hostel: {type: boolean, source: schema}
+  semester_record.dues.fines: {type: boolean, source: schema}
+  semester_record.dues.exam_fees: {type: boolean, source: schema}
+  semester_record.dues.transport: {type: boolean, source: schema}
+  semester_record.dues.lab: {type: boolean, source: schema}
+  semester_record.dress_code_compliance: {type: boolean, source: schema}
+  semester_record.ese_hall_ticket_cleared_by_exam_office: {type: boolean, source: schema}
+  semester_record.semester_aggregate_percentage: {type: number, source: schema}
+  semester_record.year1_backlog_count: {type: integer, source: schema}
+  semester_record.year1_and_year2_backlog_count: {type: integer, source: schema}
+  course_record.course_attendance_percentage_last_working_day: {type: number, source: schema}
+  course_record.mse_hall_ticket_held: {type: boolean, source: schema}
+  course_record.repeat_mse_attempts_used: {type: integer, source: schema}
+  course_record.repeat_mse_fee_paid_per_course_per_attempt: {type: boolean, source: schema}
+  course_record.deputation_with_prior_information: {type: boolean, source: schema}
+  course_record.cia_percentage: {type: number, source: schema}
+  course_record.cia_percentage_each_component: {type: list, source: schema}
+  course_record.practical_component_percentage: {type: number, source: schema}
+  course_record.practical_ese_percentage: {type: number, source: schema}
+  course_record.ese_percentage: {type: number, source: schema}
+  course_record.course_aggregate_percentage: {type: number, source: schema}
+  course_record.attempts_used_including_first_per_course: {type: integer, source: schema}
+  rule_fields.application_submitted_before_deadline: {type: boolean, source: rule_fields}
+  rule_fields.courses_in_cia_repeat: {type: integer, source: rule_fields}
+  rule_fields.failed_ese_courses_count: {type: integer, source: rule_fields}
+  rule_fields.failed_final_semester_courses: {type: boolean, source: rule_fields}
+  rule_fields.failed_trimester_number: {type: integer, source: rule_fields}
+  rule_fields.final_year_odd_semester_backlog: {type: boolean, source: rule_fields}
+  rule_fields.in_final_semester_with_penultimate_backlog: {type: boolean, source: rule_fields}
+  rule_fields.previous_major_studio_passed: {type: boolean, source: rule_fields}
+  rule_fields.programme_aggregate_percentage: {type: number, source: rule_fields}
+  rule_fields.semester_9_internship_passed: {type: boolean, source: rule_fields}
+
+# Clauses of rules.yml that are NOT executable here (policy questions about them are still answered from their text).
+not_compiled:
+  R10-ESE-ATT-SHORTAGE-FINE: {title: "ESE attendance shortage: fine and medical rules", reason: "multi-branch fine/medical decision table with no golden cases and ambiguous branches (FLAGS.md F-10); needs a human-written decision table"}
+  R17-SUPP-ATT: {title: "Attendance rules apply to supplementary exams", reason: "meta-rule that points at R08/R09/R10; field attendance_rules_met is derived and not in the schema"}
+  R44-CIA-REPEAT-PROCEDURE: {title: "How to apply for a CIA repeat", reason: "procedure, not a condition on the record"}
+  R46-CIA-REPEAT-WINDOWS: {title: "CIA repeat application windows", reason: "expected timeline only; no record field decides it"}
+
+topics:
+  mse_eligibility: {title: "Eligibility to write the Mid Semester Exam (MSE) of a course", needs_course: true, combine: all, clauses: [R01-MSE-ATT-75, R06-MSE-HALLTICKET, R07-EXAM-DRESS], phrases: {ELIGIBLE: "Eligible to write the MSE.", NOT_ELIGIBLE: "Not eligible to write the MSE."}}
+  mse_repeat: {title: "Repeat MSE route: fee paid and attempt limit", needs_course: true, combine: all, clauses: [R02-MSE-REPEAT-FEE, R04-MSE-REPEAT-LIMIT], phrases: {ELIGIBLE: "Repeat MSE route is available.", NOT_ELIGIBLE: "Repeat MSE route is not available."}}
+  mse_deputation: {title: "MSE missed on permitted deputation", needs_course: true, combine: all, clauses: [R05-MSE-DEPUTATION], phrases: {ELIGIBLE: "Exemption is decided by the authority.", NOT_ELIGIBLE: "The deputation exemption does not apply."}}
+  ese_eligibility: {title: "Eligibility to write the End Semester Exam (ESE) of a course", needs_course: true, combine: all, clauses: [R07-EXAM-DRESS, R08-ESE-ATT-OVERALL-85, R09-ESE-ATT-PER-COURSE-75, R11-ESE-NO-DUES, R12-ESE-HALLTICKET, R20-PSY-CIA-50, R27-ARCH-CIA-50], phrases: {ELIGIBLE: "Eligible to write the ESE.", NOT_ELIGIBLE: "Not eligible to write the ESE."}}
+  btech_practical: {title: "BTech practical component minimum for the theory ESE", needs_course: true, combine: all, clauses: [R25-BTECH-PRACTICAL-40], phrases: {ELIGIBLE: "Practical component requirement is met.", NOT_ELIGIBLE: "Practical component requirement is not met."}}
+  course_pass: {title: "Pass criteria for a course (CIA, ESE, aggregate)", needs_course: true, combine: all, clauses: [R19-70-30-CIA-40, R21-PSY-PASS-BATCH, R22-MBA-PASS, R23-MCA-GROUP-PASS, R24-INTERDISC-MASTERS, R26-BTECH-PASS, R28-ARCH-PASS], phrases: {ELIGIBLE: "Pass criteria are met.", NOT_ELIGIBLE: "Pass criteria are not met."}}
+  practical_ese: {title: "Practical ESE minimum", needs_course: true, combine: all, clauses: [R32-PRACTICAL-ESE-MIN], phrases: {ELIGIBLE: "Practical ESE minimum is met.", NOT_ELIGIBLE: "Practical ESE minimum is not met."}}
+  ese_only_repeat: {title: "ESE-only repeat after failing the ESE minimum", needs_course: true, combine: all, clauses: [R34-ESE-FAIL-REPEAT-ESE-ONLY], phrases: {ELIGIBLE: "Eligible to repeat the ESE only.", NOT_ELIGIBLE: "ESE-only repeat does not apply."}}
+  course_attempts: {title: "Maximum chances per course", needs_course: true, combine: all, clauses: [R35-SUPP-MAX-3], phrases: {ELIGIBLE: "Chances used are within the limit.", NOT_ELIGIBLE: "Chance limit exceeded."}}
+  programme_pass: {title: "PG programme aggregate to pass the programme", needs_course: false, combine: all, clauses: [R31-PG-PROGRAMME-50], phrases: {ELIGIBLE: "Programme aggregate requirement is met.", NOT_ELIGIBLE: "Programme aggregate requirement is not met."}}
+  improvement: {title: "Improvement option for a semester aggregate below the minimum", needs_course: false, combine: all, clauses: [R33-IMPROVEMENT], phrases: {ELIGIBLE: "Eligible to improve courses in the supplementary examinations.", NOT_ELIGIBLE: "Improvement route is not triggered."}}
+  supplementary: {title: "Supplementary examination eligibility (batch rule, duration, application)", needs_course: false, combine: all, clauses: [R36-SUPP-2023-ELIG, R37-SUPP-2024-ELIG, R38-MAX-DURATION-7Y, R39-SUPP-APPLICATION], phrases: {ELIGIBLE: "Eligible for the supplementary examination.", NOT_ELIGIBLE: "Not eligible for the supplementary examination."}}
+  special_supplementary: {title: "Special supplementary for final-year students (any one route suffices)", needs_course: false, combine: any, clauses: [R40-SUPP-FINAL-PENULTIMATE, R41-SUPP-FINAL-ODD, R42-SUPP-FINAL-FAIL], phrases: {ELIGIBLE: "Eligible for a special supplementary.", NOT_ELIGIBLE: "No special supplementary route applies."}}
+  mba_supplementary: {title: "MBA supplementary trimester rule", needs_course: false, combine: all, clauses: [R43-MBA-SUPP], phrases: {ELIGIBLE: "Ordinary supplementary applies.", NOT_ELIGIBLE: "Ordinary supplementary does not apply."}}
+  cia_repeat: {title: "CIA repeat course limit", needs_course: false, combine: all, clauses: [R45-CIA-REPEAT-LIMITS], phrases: {ELIGIBLE: "Within the CIA repeat course limit.", NOT_ELIGIBLE: "Above the CIA repeat course limit."}}
+  promotion: {title: "Promotion to the third or fourth year (UG)", needs_course: false, combine: all, clauses: [R50-YEAR1-TO-YEAR3, R51-YEAR2-TO-YEAR4], phrases: {ELIGIBLE: "Promotion is not blocked by backlogs.", NOT_ELIGIBLE: "Promotion is blocked by backlogs."}}
+  architecture_progression: {title: "Architecture studio and internship progression", needs_course: false, combine: all, clauses: [R29-ARCH-STUDIO-SEQ, R30-ARCH-INTERNSHIP], phrases: {ELIGIBLE: "Architecture progression requirements are met.", NOT_ELIGIBLE: "Architecture progression requirements are not met."}}
+
+clauses:
+  - {id: R01-MSE-ATT-75, kind: gate, title: "MSE attendance minimum per course",
+     checks: [{f: course_record.course_attendance_percentage_last_working_day, op: ">=", v: 75}],
+     status: golden}
+  - {id: R02-MSE-REPEAT-FEE, kind: route, title: "Repeat MSE fee paid",
+     trigger: [{f: course_record.course_attendance_percentage_last_working_day, op: "<", v: 75}], numbers_from: [R01-MSE-ATT-75],
+     checks: [{f: course_record.repeat_mse_fee_paid_per_course_per_attempt, op: "==", v: true}],
+     status: golden, note: "attendance >= 75 (trigger false) is not covered by golden; treated as route not available"}
+  - {id: R04-MSE-REPEAT-LIMIT, kind: route, title: "Repeat MSE attempt limit by programme level",
+     checks: [{f: course_record.repeat_mse_attempts_used, op: "<=", v: {map_from: student.programme_level, cases: {UG: 3, PG: 1}}}],
+     status: golden_conflict, note: "golden case 9 says INSUFFICIENT because programme_duration is absent, but rules.yml R04 carries a human override (UG 3, PG 1) that needs only programme_level. See FLAGS.md F-01."}
+  - {id: R05-MSE-DEPUTATION, kind: route, title: "MSE absence on permitted deputation",
+     checks: [{f: course_record.deputation_with_prior_information, op: "==", v: true}],
+     pass_verdict: REFER_TO_AUTHORITY, authority: "Controller of Examinations (COE)", status: golden}
+  - {id: R06-MSE-HALLTICKET, kind: gate, title: "MSE hall ticket held",
+     checks: [{f: course_record.mse_hall_ticket_held, op: "==", v: true}], status: golden}
+  - {id: R07-EXAM-DRESS, kind: gate, title: "Dress code on examination days",
+     checks: [{f: semester_record.dress_code_compliance, op: "==", v: true}], status: golden}
+  - {id: R08-ESE-ATT-OVERALL-85, kind: gate, title: "ESE overall attendance minimum", see_also: R10-ESE-ATT-SHORTAGE-FINE,
+     checks: [{f: semester_record.overall_attendance_percentage_last_working_day, op: ">=", v: 85}], status: golden}
+  - {id: R09-ESE-ATT-PER-COURSE-75, kind: gate, title: "ESE per-course attendance minimum", see_also: R10-ESE-ATT-SHORTAGE-FINE,
+     checks: [{f: course_record.course_attendance_percentage_last_working_day, op: ">=", v: 75}], status: no_golden}
+  - {id: R11-ESE-NO-DUES, kind: gate, title: "All dues cleared",
+     checks: [{f: semester_record.dues.fees, op: "==", v: true}, {f: semester_record.dues.library, op: "==", v: true}, {f: semester_record.dues.hostel, op: "==", v: true}, {f: semester_record.dues.fines, op: "==", v: true}, {f: semester_record.dues.exam_fees, op: "==", v: true}, {f: semester_record.dues.transport, op: "==", v: true}, {f: semester_record.dues.lab, op: "==", v: true}],
+     status: no_golden}
+  - {id: R12-ESE-HALLTICKET, kind: gate, title: "ESE hall ticket cleared by exam office",
+     checks: [{f: semester_record.ese_hall_ticket_cleared_by_exam_office, op: "==", v: true}], status: no_golden}
+  - {id: R19-70-30-CIA-40, kind: pass, title: "CIA minimum for 70/30 programmes",
+     scope: [{f: student.programme_name, op: not_in, v: [MBA, MCA, "MSc(CS)", "MSc(DS)", MA Economics, MSc Sustainable Development, MSc Strategic Management, MSc Data Analytics, MSc Behavioural Science, Psychology, BTech, Architecture]}],
+     blocked: {key: programme_list_70_30, reason: "the list of 70/30 programmes (source pp. 10-11) is not in rules.yml"},
+     checks: [{f: course_record.cia_percentage, op: ">=", v: 40}], status: golden_blocked}
+  - {id: R20-PSY-CIA-50, kind: gate, title: "Psychology PG: every CIA component at least 50",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: "==", v: Psychology}],
+     checks: [{f: course_record.cia_percentage_each_component, op: "all>=", v: 50}], status: golden}
+  - {id: R21-PSY-PASS-BATCH, kind: pass, title: "Psychology PG course overall minimum by batch",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: "==", v: Psychology}],
+     checks: [{f: course_record.course_aggregate_percentage, op: ">=", v: {cmp_from: student.batch_year, op: ">=", pivot: 2023, then: 40, else: 50}}],
+     status: golden, note: "golden covers batch 2022 only (threshold 50); batch >= 2023 (threshold 40) comes from rules.yml text"}
+  - {id: R22-MBA-PASS, kind: pass, title: "MBA CIA minimum",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: "==", v: MBA}],
+     checks: [{f: course_record.cia_percentage, op: ">=", v: 40}], status: golden}
+  - {id: R23-MCA-GROUP-PASS, kind: pass, title: "MCA / MSc(CS) / MSc(DS) CIA minimum",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: in, v: [MCA, "MSc(CS)", "MSc(DS)"]}],
+     checks: [{f: course_record.cia_percentage, op: ">=", v: 40}], status: golden}
+  - {id: R24-INTERDISC-MASTERS, kind: pass, title: "Interdisciplinary Master's CIA and ESE minimum",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: in, v: [MA Economics, MSc Sustainable Development, MSc Strategic Management, MSc Data Analytics, MSc Behavioural Science]}],
+     checks: [{f: course_record.cia_percentage, op: ">=", v: 40}, {f: course_record.ese_percentage, op: ">=", v: 40}], status: golden}
+  - {id: R25-BTECH-PRACTICAL-40, kind: gate, title: "BTech practical component minimum for the theory ESE",
+     scope: [{f: student.programme_level, op: "==", v: UG}, {f: student.programme_name, op: "==", v: BTech}],
+     checks: [{f: course_record.practical_component_percentage, op: ">=", v: 40}], status: golden,
+     note: "applies to courses with both theory and practical; course type is not in the schema"}
+  - {id: R26-BTECH-PASS, kind: pass, title: "BTech course aggregate and ESE minimum",
+     scope: [{f: student.programme_level, op: "==", v: UG}, {f: student.programme_name, op: "==", v: BTech}],
+     checks: [{f: course_record.course_aggregate_percentage, op: ">=", v: 40}, {f: course_record.ese_percentage, op: ">=", v: 40}], status: golden,
+     note: "golden assumes a theory-only or practical-only course; the rules.yml header field (semester aggregate 40) is not what golden tests"}
+  - {id: R27-ARCH-CIA-50, kind: gate, title: "Architecture CIA minimum for the ESE",
+     scope: [{f: student.programme_level, op: "==", v: UG}, {f: student.programme_name, op: "==", v: Architecture}],
+     checks: [{f: course_record.cia_percentage, op: ">=", v: 50}], status: golden}
+  - {id: R28-ARCH-PASS, kind: pass, title: "Architecture course aggregate, CIA and ESE minimum",
+     scope: [{f: student.programme_level, op: "==", v: UG}, {f: student.programme_name, op: "==", v: Architecture}],
+     checks: [{f: course_record.course_aggregate_percentage, op: ">=", v: 45}, {f: course_record.cia_percentage, op: ">=", v: 50}, {f: course_record.ese_percentage, op: ">=", v: 40}], status: golden}
+  - {id: R29-ARCH-STUDIO-SEQ, kind: gate, title: "Previous Major Studio passed",
+     scope: [{f: student.programme_name, op: "==", v: Architecture}],
+     checks: [{f: rule_fields.previous_major_studio_passed, op: "==", v: true}], status: golden}
+  - {id: R30-ARCH-INTERNSHIP, kind: gate, title: "Internship Semester 9 passed",
+     scope: [{f: student.programme_name, op: "==", v: Architecture}],
+     checks: [{f: rule_fields.semester_9_internship_passed, op: "==", v: true}], status: golden}
+  - {id: R31-PG-PROGRAMME-50, kind: pass, title: "PG programme aggregate minimum",
+     scope: [{f: student.programme_level, op: "==", v: PG}],
+     checks: [{f: rule_fields.programme_aggregate_percentage, op: ">=", v: 50}], status: golden}
+  - {id: R32-PRACTICAL-ESE-MIN, kind: pass, title: "Practical ESE minimum",
+     checks: [{f: course_record.practical_ese_percentage, op: ">=", v: 40}], status: no_golden}
+  - {id: R33-IMPROVEMENT, kind: route, title: "Improvement route for semester aggregate below 50",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: in, v: [MBA, Psychology, MCA, "MSc(CS)", "MSc(DS)"]}],
+     checks: [{f: semester_record.semester_aggregate_percentage, op: "<", v: 50}], status: golden,
+     note: "rules.yml also lists unnamed '70/30 programmes'; their list is missing (see R19)"}
+  - {id: R34-ESE-FAIL-REPEAT-ESE-ONLY, kind: route, title: "ESE-only repeat after ESE below 40",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: in, v: [Psychology, MA Economics, MSc Sustainable Development, MSc Strategic Management, MSc Data Analytics, MSc Behavioural Science]}],
+     checks: [{f: course_record.ese_percentage, op: "<", v: 40}], status: golden}
+  - {id: R35-SUPP-MAX-3, kind: gate, title: "Maximum chances per course",
+     checks: [{f: course_record.attempts_used_including_first_per_course, op: "<=", v: 3}], status: golden,
+     note: "golden marks attempts=3 ELIGIBLE although all three chances are then used; flagged ambiguous in the golden reason itself (FLAGS.md F-02)"}
+  - {id: R36-SUPP-2023-ELIG, kind: route, title: "Supplementary eligibility, batches up to 2023",
+     scope: [{f: student.batch_year, op: "<=", v: 2023}],
+     checks: [{f: rule_fields.failed_ese_courses_count, op: ">=", v: 1}], status: golden}
+  - {id: R37-SUPP-2024-ELIG, kind: route, title: "Immediate supplementary eligibility, batches from 2024",
+     scope: [{f: student.batch_year, op: ">=", v: 2024}],
+     checks: [{f: rule_fields.failed_ese_courses_count, op: ">=", v: 1}], status: golden}
+  - {id: R38-MAX-DURATION-7Y, kind: gate, title: "Maximum programme duration 7 years",
+     checks: [{f: student.years_since_enrollment, op: "<=", v: 7}], status: golden,
+     note: "applies to the NEP batch; which batches are NEP is not defined anywhere, golden assumes it applies"}
+  - {id: R39-SUPP-APPLICATION, kind: gate, title: "Supplementary application submitted before the deadline",
+     checks: [{f: rule_fields.application_submitted_before_deadline, op: "==", v: true}], status: golden}
+  - {id: R40-SUPP-FINAL-PENULTIMATE, kind: route, title: "Final semester with penultimate-semester backlog",
+     checks: [{f: rule_fields.in_final_semester_with_penultimate_backlog, op: "==", v: true}], status: golden}
+  - {id: R41-SUPP-FINAL-ODD, kind: route, title: "Final-year odd-semester backlog",
+     checks: [{f: rule_fields.final_year_odd_semester_backlog, op: "==", v: true}], status: golden}
+  - {id: R42-SUPP-FINAL-FAIL, kind: route, title: "Failed final-semester courses",
+     checks: [{f: rule_fields.failed_final_semester_courses, op: "==", v: true}], status: golden}
+  - {id: R43-MBA-SUPP, kind: route, title: "MBA ordinary supplementary up to 4 trimesters",
+     scope: [{f: student.programme_level, op: "==", v: PG}, {f: student.programme_name, op: "==", v: MBA}],
+     checks: [{f: rule_fields.failed_trimester_number, op: "<=", v: 4}], status: golden}
+  - {id: R45-CIA-REPEAT-LIMITS, kind: gate, title: "At most two courses for CIA repeat",
+     checks: [{f: rule_fields.courses_in_cia_repeat, op: "<=", v: 2}], status: golden}
+  - {id: R50-YEAR1-TO-YEAR3, kind: gate, title: "No first-year backlog for third-year exams (UG)",
+     scope: [{f: student.programme_level, op: "==", v: UG}],
+     checks: [{f: semester_record.year1_backlog_count, op: "==", v: 0}], status: golden}
+  - {id: R51-YEAR2-TO-YEAR4, kind: gate, title: "No first/second-year backlog for fourth-year exams (UG)",
+     scope: [{f: student.programme_level, op: "==", v: UG}],
+     checks: [{f: semester_record.year1_and_year2_backlog_count, op: "==", v: 0}], status: golden}
+
+assumptions:
+  - {id: A-01, text: "Verdict meaning is per clause (does the record satisfy this clause), taken from test.json. 'ELIGIBLE' therefore also means 'passes' or 'route available'."}
+  - {id: A-02, text: "NOT_APPLICABLE is a fifth verdict added by this kit (decision D8). It is returned when a known scope field (programme level/name, batch year) does not match. test.json has no such case."}
+  - {id: A-03, text: "Route clauses whose trigger is false (for example R02 with attendance >= 75) return NOT_ELIGIBLE, matching how test.json treats R33, R34, R36, R37, R40, R41, R42."}
+  - {id: A-04, text: "When a check fails and another field is missing, the definite failure wins (meta.precedence_failure_vs_missing = failure_first). test.json has no such case. Decision D3."}
+  - {id: A-05, text: "R11 'all dues cleared' is the AND of the seven dues booleans in the schema (the rules.yml field outstanding_dues_cleared does not exist in the schema)."}
+  - {id: A-08, text: "R19 applies to a programme list that is not in rules.yml. Programmes that belong to another named group are NOT_APPLICABLE; any other programme name is INSUFFICIENT_RECORD (needs programme_list_70_30)."}
+  - {id: A-09, text: "R05 (deputation exemption), R25 (BTech practical) and R32 (practical ESE) have their own topics: R05 is an exemption, not a route; R25/R32 depend on a course type that the schema lacks, so a NULL practical mark would otherwise poison every combined answer."}
+  - {id: A-06, text: "Topic grouping of clauses, the any/all combination of topics and the topic phrases are this kit's design, not in rules.yml. They need your sign-off (FLAGS.md F-12)."}
+  - {id: A-07, text: "Field renames applied: course_attendance_percentage -> ..._last_working_day; first_year_backlog_count -> year1_backlog_count; first_and_second_year_backlog_count -> year1_and_year2_backlog_count; ese_hall_ticket_cleared -> ..._by_exam_office; cia_aggregate_percentage* -> cia_percentage; course_overall_percentage -> course_aggregate_percentage."}

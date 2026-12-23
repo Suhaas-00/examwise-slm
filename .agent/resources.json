@@ -1,0 +1,6 @@
+{"delegation": {"quote": "do the things on your own and start working to complete the project", "date": "2026-11-23", "meaning": "the user delegated the open decisions to the assistant; NOT a human verification of the rules"},
+ "R1_flags": {"F-01": "B (delegated): case 9 accepted as disagreeing; reversible in spec/decisions.yml", "F-03": "accept_draft (delegated)", "F-04": "accept_limit; proposal in proposals/schema_additions.json", "F-06": "pending (R19 stays blocked)", "F-10": "policy_only; draft table in proposals/R10_decision_table_DRAFT.md"},
+ "R2_formats": {"status": "PLACEHOLDERS: student S+4 digits, course XX999, semester YYYY-ODD/EVEN; user has not supplied real examples", "course_catalogue": "none"},
+ "R3_colab": {"status": "USER MUST OPERATE (assistant cannot)"}, "R4_drive_folder": {"status": "USER MUST CREATE AND UPLOAD (assistant cannot)"},
+ "R5": {"pip": "recorded as delegated; sandbox has no network so nothing was installed", "model_download_in_colab": "delegated; happens only inside the user's Colab", "docs_lookup": false},
+ "R7_phrasings": {"status": "skipped"}, "mode": "draft"}

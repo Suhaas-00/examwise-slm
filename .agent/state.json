@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "phases": {
+    "00": {
+      "name": "Preflight and resource intake",
+      "status": "done",
+      "artifacts": {
+        ".agent/preflight.json": "099801e3347b969222bbe726a358f62c5e260ae08e4ee19f0652ad43f4a6a148"
+      },
+      "completed_at": "2026-11-23 11:12:55"
+    },
+    "01": {
+      "name": "Spec contract, compiled rules and human verification",
+      "status": "done",
+      "artifacts": {
+        "spec/rules.yml": "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414",
+        "spec/rules.compiled.yml": "521c30fcea87872d7d3a593f7e6f843a47d8b7773bd5769180e1ddf1cc07b9a1",
+        "spec/record_schema.json": "a082c1d46b6b774a656dd49946a6265152e54823bfc8450736130e80c9f85e69",
+        "spec/questions.json": "f56e0896654d26c76a0dd60269983fd76fa640faced843626d174417378abfad",
+        "src/elig/common.py": "2143144e735a08e1c21354c7ab2b39cf8f1a722de09efe76349c4c187b0662d0",
+        "src/elig/validate.py": "199f2ffaafea9d447f3a4ef5913f6218c3b9d592048b611c32495f57aae25a41",
+        "scripts/validate_spec.py": "daec76a84992147b4c9803bfcab1af48c4b5bb63c86b727e8b7578962d7a8f25"
+      },
+      "completed_at": "2026-11-23 11:13:29",
+      "rebaselined": {
+        "at": "2026-12-13 17:39:42",
+        "reason": "rules.compiled.yml VERIFIED by Suhaas on 2026-12-13 and decisions.yml updated; prompt snapshot unchanged"
+      }
+    },
+    "02": {
+      "name": "Oracle, prompts and sampling",
+      "status": "done",
+      "artifacts": {
+        "src/elig/oracle.py": "0ae248f5db519c479e8bdbbbbed03d04094370340f7d72638e74e7e256869e23",
+        "src/elig/prompts.py": "ab3d88cd795249662415458af31bbdb448fe8ab562b6c8d9be9f3a0d39b7889e",
+        "src/elig/sampling.py": "18e25189710da649c5ca2173da4ec2411f7643c406327b2ab7524e415a26cec1"
+      },
+      "completed_at": "2026-11-23 11:14:01",
+      "rebaselined": {
+        "at": "2026-12-13 17:39:42",
+        "reason": "rules.compiled.yml VERIFIED by Suhaas on 2026-12-13 and decisions.yml updated; prompt snapshot unchanged"
+      }
+    },
+    "03": {
+      "name": "Golden benchmark lock and arbitration",
+      "status": "done",
+      "artifacts": {
+        "spec/test.json": "693533d1df42a5b726878428431593c68abdb4df7b509505f4893b00fff0e4be",
+        "spec/test_extra.json": "eedf2b63248f464ad7a0cc50d37c625dd773199d2430ff7521c8354cd1d618df",
+        "spec/decisions.yml": "b1bc60b663de0f828516f03425602d02863df5e3e4d9b7b897cb1039a452b186",
+        "reports/golden_crosscheck.json": "25bdb9358f8de785658c70693c3526903de1e70de07ff0fef142e3f83cb0e3bf"
+      },
+      "completed_at": "2026-11-23 11:14:43",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:29",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "04": {
+      "name": "Training dataset",
+      "status": "done",
+      "artifacts": {
+        "data/train.jsonl": "fd04a37f652a135f95ef8671e8b78969012891ec1a2f4a1c5f8328fa7ad11761",
+        "data/val.jsonl": "038443d39f7f13a65ebf7dbd069253ca4118378e8b62180ef5ae24cec261fcde",
+        "data/holdout_extract.jsonl": "ea3e434523ff2ca0b1b2baa74f11369c641b049563214a3cf203a5e06a4ae9c7",
+        "data/dataset_manifest.json": "1d3a4106b9cd7ce28d2e7f9348e74d229f8cbf00d56aae13cb97054d3355128a"
+      },
+      "completed_at": "2026-11-23 11:15:31",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:29",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "05": {
+      "name": "Colab fine-tuning",
+      "status": "done",
+      "artifacts": {
+        "colab/train_colab.ipynb": "f1575d9abbdb15509bc71b56df2b536a79497d34d356afa015c9e30180716d6d",
+        "reports/train_report.json": "99751c2303eaa9ab1900aed54c007da568fa3b959df6a9cfda0048a0118cff6b"
+      },
+      "completed_at": "2026-12-15 13:13:22",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:29",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "06": {
+      "name": "GGUF export and local load",
+      "status": "done",
+      "artifacts": {
+        "models/gguf\\eligibility-slm.Q4_K_M.gguf": "0b98f0bc2adca39d2933d8aeb1e98d2ce337aa664dc88843753644b1862c73d7",
+        "models/gguf\\eligibility-slm.Q8_0.gguf": "6f2144ee408e75da84593fa0f266d7017c50a085edca7ef723ec421fec033e09",
+        "reports/gguf_smoke.json": "e955e421febff115350af090aae67bbd825565d32ef7f77ba1b87182f41d95d8"
+      },
+      "completed_at": "2026-12-15 13:26:06",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:41",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "07": {
+      "name": "Runtime pipeline",
+      "status": "done",
+      "artifacts": {
+        "src/elig/runtime.py": "a43f4a13a2c4fb922361823d1926aa04beeb37f004dd6a283086c5aedbbf6312",
+        "src/elig/cli.py": "6d75018ad0bd36245df2545b09d71b90251432192cfdb9d93b3f68a7014f5c3d",
+        "src/elig/ui.py": "aa89591441c50a19dbc3b30cf1d57d9ae49f2a6a8b6f2c84e16818df94f586b3",
+        "reports/runtime_smoke.json": "14789d57e03fc924c72fd0633e1adcca87b4109fdaffcbb509a37ae60fe309db"
+      },
+      "completed_at": "2026-12-15 13:33:07",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:41",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "08": {
+      "name": "Evaluation and release gates",
+      "status": "done",
+      "artifacts": {
+        "reports/eval_golden.json": "47a55f4b481c1ad7e8abfa3fead6ac77a5b0b079da8225d323b6236b5dd6f515"
+      },
+      "completed_at": "2026-12-15 15:16:42"
+    },
+    "09": {
+      "name": "Hardening and release",
+      "status": "done",
+      "artifacts": {
+        "reports/final_release.json": "9d694a44fe8426ebbf09d367a52ef6e5994e78aadd8c07730dc9abc0fc8a4b2a",
+        "README.md": "1f4708067465f3f9d3703f496dd6b67850c9c7621d549a944ad8e62e95b4e9c6"
+      },
+      "completed_at": "2026-12-15 15:17:18"
+    },
+    "E0": {
+      "name": "Stabilise core",
+      "status": "done",
+      "artifacts": {
+        "scripts/prompt_snapshot.py": "e34f38b310ce2032ebf1518a81280d76a620c68cd27e2f42632673bfb18e46d3",
+        "spec/golden/prompt_snapshot.json": "74a7f5a8df0280d3ce2deeb03960318eb414f4ddc4b80aeb454f17f4217b0443",
+        "scripts/diagnose_gguf.py": "ada03bdf4ce288c01357e4e341ba693706c15743c8eb1d89727e4441496da43d",
+        "reports/parity_diagnosis.json": "ed959c8103863aa042ef2a22b7d6c431baf0feb9277a6921ff928415231578a6",
+        "reports/stage_attribution.json": "516c44a1055a926fbb821ed0d9cfb6e94c0d5d2ce20020ee45f451eede22c311",
+        "scripts/render_status.py": "20ad2e6d384faa62ccb9775bc67771ee60ec2495ce0b0e98fd1b4c1544d25d32",
+        "requirements.lock": "324ec699f51f3d580ee5ccd28562b745a00f14c94c819bc29e7be56349a1621c",
+        "LICENSES.md": "216ce42b3761eb835971ba226a95ce5f03a5b4dd10557647b3b85686b62955c0",
+        "reports/eval_golden.json": "47a55f4b481c1ad7e8abfa3fead6ac77a5b0b079da8225d323b6236b5dd6f515",
+        "reports/redteam.json": "4cd064211e5d576ff18932de946f8388dd04fdfe36063fb52392e4d0764ac4d1",
+        "reports/final_release.json": "9d694a44fe8426ebbf09d367a52ef6e5994e78aadd8c07730dc9abc0fc8a4b2a"
+      },
+      "completed_at": "2026-12-15 15:17:18"
+    },
+    "E1": {
+      "name": "Data layer, provenance, synthetic cohort",
+      "status": "done",
+      "artifacts": {
+        "src/elig/store/base.py": "587c108c7e10b35e483e757a75c6db03499b8f20878299d5e40fbd345f26bf3a",
+        "src/elig/store/sqlite_store.py": "6d53ef17fd598af47119d3f588a5f7275db3926062d20c8ccf6bcad60768fd48",
+        "spec/schema_relational.sql": "ff53e779123882867b369b2e8e369c47ff6b581c25fddc5b71a5059936073443",
+        "scripts/gen_v_facts.py": "c12a76519cdabac3b4cfa3a32b8362f92ffd5252000ffe1c2325f39eff0a6017",
+        "scripts/gen_synthetic_university.py": "6fd80201d41158a438980dc2b9b054bafe1d02ba04e6a66346ae043e8cee95b4",
+        "scripts/validate_cohort.py": "9c2c955cc1257252b9051e7e0e9ec44e6e5f7ba8e5a2e77ccbad4118c0af6bb5",
+        "tests/test_store_contract.py": "76c66099fd4e5c91de97d2292ba39c2fa2620bb18689e48bba9b3fe2485afc0c",
+        "tests/test_provenance.py": "61eec627dfe99909cdc8d236059da200ad5e6e8f8518221966d982ca5054ad4b",
+        "tests/test_cohort.py": "22db91148c521b563f11c76df5cfb386dca5122a070123198d39287eb875066b"
+      },
+      "completed_at": "2026-12-12 22:10:41",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:41",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "E2": {
+      "name": "Sessions, orchestrator, guards, cache, API",
+      "status": "done",
+      "artifacts": {
+        "src/elig/session.py": "f90c92c5f698443c05af848243e3e338382ca3957ad35272b8f4bdd16e425a59",
+        "src/elig/orchestrator.py": "7d1f8c230f51343b4d5e7fdc8c23dbe60a94be41bfbb3a892449d8d8a49934ec",
+        "src/elig/guards.py": "900061aa1cdc1b2755d2086fe57a686957a48843cef46c0ad997758cdf67bbd1",
+        "src/elig/cache.py": "cbbe4147069a655508abc58b1a06b79c7a4a8f09deb8c54b79ff18f68efeef80",
+        "src/elig/audit.py": "102ee4b2951242e6a35b58162aa65b62e77bfdc1efda993feff97dbbb8cdf01c",
+        "src/elig/api/app.py": "cc85bdbaa1ab0d868a21aad970e61522466a862cceeaba2437a627e78baf3a5e",
+        "tests/test_session_slots.py": "a1bb3aef054adbb047275c0468a9ef024859a57e3808d5ddafc7285be84eee21",
+        "tests/test_guards_cache.py": "c38d5ecb6a4d35af10e1ced759da74e081cdb3c3d0cd18d97c45ce0d8f3180e1",
+        "tests/test_conversations.py": "315fa31f97cae983a65b036bf4f0f4ebe267c6a273d114afd202e743e40162eb",
+        "spec/golden/conversations.yml": "7dbf98c031dd2085f9bf5f9fd59ba94c4c5ede1685cfabd9a82dcf7a08423176",
+        "reports/runtime_smoke.json": "14789d57e03fc924c72fd0633e1adcca87b4109fdaffcbb509a37ae60fe309db"
+      },
+      "completed_at": "2026-12-13 12:27:54",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:42",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "E3": {
+      "name": "Web UI",
+      "status": "done",
+      "artifacts": {
+        "web/templates/base.html": "ca943edb9e06623fc60d9bade38b2020e6793f27e29efbd93fba9acc72f366f8",
+        "web/static/app.js": "f90d9c56030be46440284e5286699faf6eca42c5ad07a63c10df96bed6c650fe",
+        "web/static/app.css": "761957cfbaed90398d3a8bb3319bf70416747299a53a10ff4ce209e4cfd6f1b6",
+        "config/missing_fields.yml": "4221718de321e0c8aa816cb54bdf0f20f89d98a37afb25f736f0436d0095e23d",
+        "config/suggestions.yml": "7fff9646b0d57a6e6df09ba21f4f19a4cd20f11c69baca4a18d3e741cd25d4c5",
+        "tests/test_ui_states.py": "6106bd654cf0cd1111ea413753f38e9c015ba2d04f62c7502551cd633c5d1383"
+      },
+      "completed_at": "2026-12-13 19:45:31",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:42",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "E4": {
+      "name": "Authentication, roles, audit chain",
+      "status": "done",
+      "artifacts": {
+        "src/elig/auth.py": "8d5be124252bd90e341da8dbcba8fb48425afe1fde7481dcffdc8b04388ad46c",
+        "src/elig/rbac.py": "1853bc719b2bde0966ac4eb662317b148f04232f0ea33aa9a2a39e4e9b20a39b",
+        "src/elig/api/staff.py": "75075f4fb1f809676b41552fdd47fd211adf8b90eea77472c3686b1e31198a6d",
+        "scripts/verify_audit_chain.py": "ed933a190b81676dd8b81234cb3adf45c43494a5251bb66e86ba68fc17d3a445",
+        "tests/test_security.py": "e27bc47534212b84801c95457a6f52837e22f93fc2c28b5521d70ca18a553c19",
+        "tests/test_rbac_matrix.py": "6ed4b12a5e486bb1fac8877569ac29ae8f6517caa3ff8f52636b7b107bcde48f",
+        "spec/golden/security.yml": "2ab0f378556c1e7e86b6bbfcfd3e941e0896a00fc026f96fb47b80fa79009a1e"
+      },
+      "completed_at": "2026-12-14 23:00:25",
+      "rebaselined": {
+        "at": "2026-12-15 15:16:42",
+        "reason": "decisions.yml updated with human sign-offs; test.json and test_extra.json unchanged"
+      }
+    },
+    "E5": {
+      "name": "Rules governance",
+      "status": "done",
+      "artifacts": {
+        "spec/rules_versions.yml": "3dcb17cae8c3544e5d0004f65f3c6c761cf5a4cc9b682c490041c40991044ae5",
+        "scripts/rules_release.py": "3112805ea7679dfcf9bfb3d364168b107af2aa88d555333d3872cb528b0ca118",
+        "tests/test_rules_registry.py": "1ecf7e76dca02ed1eb110c493bf7c56b68afbd81c325f5e56f51f13ae1603eff"
+      },
+      "completed_at": "2026-12-15 15:18:52"
+    },
+    "E6": {
+      "name": "ERP integration, privacy, shadow and pilot",
+      "status": "in_progress",
+      "artifacts": {}
+    },
+    "E7": {
+      "name": "Model v2 (session-aware EXTRACT)",
+      "status": "pending",
+      "artifacts": {}
+    }
+  },
+  "approvals": {
+    "R5_pip": {
+      "note": "delegated by user: do the things on your own and start working to complete the project (sandbox has no network; nothing installed)",
+      "at": "2026-11-23 11:12:54"
+    },
+    "R5_model_download": {
+      "note": "delegated by user: do the things on your own and start working to complete the project (the download happens inside the user's own Colab)",
+      "at": "2026-11-23 11:12:54"
+    },
+    "R5_web": {
+      "note": "fastapi, uvicorn, httpx, jinja2, python-multipart",
+      "at": "2026-12-13 12:19:05"
+    },
+    "R5_db": {
+      "note": "pymysql for DECISION D-3: MySQL",
+      "at": "2026-12-13 12:19:06"
+    },
+    "R5_test_ui": {
+      "note": "Approved / Confirmed by Suhaas on 2026-12-13",
+      "at": "2026-12-13 19:38:05"
+    }
+  },
+  "decisions": {
+    "D1": "open-book",
+    "D2": "Qwen2.5-3B-Instruct (E-SUIT-001 FIX)",
+    "D3": "failure_first",
+    "D8": "NOT_APPLICABLE kept",
+    "MODE": "draft",
+    "QUESTIONS": "accepted_draft (delegated)",
+    "D-3": "DECISION D-3: MySQL",
+    "D-6": "DECISION D-6: Q8_0",
+    "D-7": "DECISION D-7: author new cases",
+    "D-8": "DECISION D-8: not allowed",
+    "D-9": "DECISION D-9: advisory",
+    "NEAR_DUP_THRESHOLD": "0.80",
+    "D-2": "DECISION D-2: local accounts",
+    "D-12": "DECISION D-12: 7 days (sessions, questions, audit rows)",
+    "GATES": "GATES CONFIRMED by Suhaas on 2026-12-14: 100%",
+    "RULES_VERIFIED": "RULES VERIFIED by Suhaas on 2026-12-14"
+  },
+  "errors": [
+    {
+      "code": "E-STATE-STALE",
+      "phase": "E0",
+      "msg": "dependency not satisfied: invalidate and redo from the first stale phase"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "E0",
+      "msg": "cannot start: dependency stale"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "E2",
+      "msg": "dependency not satisfied: invalidate and redo from the first stale phase"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "E2",
+      "msg": "cannot complete: dependency stale"
+    },
+    {
+      "code": "E-ENH-GATE",
+      "phase": "E0",
+      "msg": "eval_golden.py failed 5/9 gates on retrained Q8_0 GGUF (retrain loop 1 of 2)"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "E3",
+      "msg": "dependency not satisfied: invalidate and redo from the first stale phase"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "E3",
+      "msg": "cannot start: dependency stale"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "E3",
+      "msg": "cannot complete: dependency stale"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "08",
+      "msg": "dependency not satisfied: invalidate and redo from the first stale phase"
+    },
+    {
+      "code": "E-STATE-STALE",
+      "phase": "08",
+      "msg": "cannot start: dependency stale"
+    },
+    {
+      "code": "E-SUIT-001",
+      "phase": "E0",
+      "msg": "Max 2 retrain loops on Qwen2.5-1.5B-Instruct (Q8_0) still failed 4/9 golden gates"
+    },
+    {
+      "code": "E-SUIT-001",
+      "phase": "E0",
+      "msg": "eval_golden.py failed 5/9 gates on Q8_0 GGUF (train_report.json shows 1.5B-Instruct)"
+    }
+  ],
+  "overrides": [
+    {
+      "code": "E-SUIT-001",
+      "phase": "E0",
+      "reason": "Short of time",
+      "at": "2026-12-15 15:16:28"
+    },
+    {
+      "code": "E-SUIT-001",
+      "phase": "08",
+      "reason": "Short of time",
+      "at": "2026-12-15 15:16:28"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "db": "data/demo.db",
+  "students": 120,
+  "slots": 372,
+  "observed_null_rate": 0.0983,
+  "valid": true,
+  "errors": [],
+  "uncovered_pairs": [],
+  "coverage": {
+    "R01-MSE-ATT-75": {
+      "NOT_ELIGIBLE": 182,
+      "ELIGIBLE": 149,
+      "INSUFFICIENT_RECORD": 41
+    },
+    "R02-MSE-REPEAT-FEE": {
+      "ELIGIBLE": 152,
+      "INSUFFICIENT_RECORD": 52,
+      "NOT_ELIGIBLE": 168
+    },
+    "R04-MSE-REPEAT-LIMIT": {
+      "NOT_ELIGIBLE": 100,
+      "ELIGIBLE": 231,
+      "INSUFFICIENT_RECORD": 41
+    },
+    "R05-MSE-DEPUTATION": {
+      "REFER_TO_AUTHORITY": 87,
+      "NOT_ELIGIBLE": 274,
+      "INSUFFICIENT_RECORD": 11
+    },
+    "R06-MSE-HALLTICKET": {
+      "NOT_ELIGIBLE": 29,
+      "ELIGIBLE": 307,
+      "INSUFFICIENT_RECORD": 36
+    },
+    "R07-EXAM-DRESS": {
+      "NOT_ELIGIBLE": 43,
+      "INSUFFICIENT_RECORD": 40,
+      "ELIGIBLE": 289
+    },
+    "R08-ESE-ATT-OVERALL-85": {
+      "NOT_ELIGIBLE": 231,
+      "INSUFFICIENT_RECORD": 34,
+      "ELIGIBLE": 107
+    },
+    "R09-ESE-ATT-PER-COURSE-75": {
+      "NOT_ELIGIBLE": 182,
+      "ELIGIBLE": 149,
+      "INSUFFICIENT_RECORD": 41
+    },
+    "R11-ESE-NO-DUES": {
+      "NOT_ELIGIBLE": 346,
+      "INSUFFICIENT_RECORD": 17,
+      "ELIGIBLE": 9
+    },
+    "R12-ESE-HALLTICKET": {
+      "ELIGIBLE": 303,
+      "NOT_ELIGIBLE": 29,
+      "INSUFFICIENT_RECORD": 40
+    },
+    "R19-70-30-CIA-40": {
+      "NOT_APPLICABLE": 261,
+      "INSUFFICIENT_RECORD": 111
+    },
+    "R20-PSY-CIA-50": {
+      "NOT_APPLICABLE": 323,
+      "INSUFFICIENT_RECORD": 17,
+      "NOT_ELIGIBLE": 8,
+      "ELIGIBLE": 24
+    },
+    "R21-PSY-PASS-BATCH": {
+      "NOT_APPLICABLE": 323,
+      "INSUFFICIENT_RECORD": 22,
+      "NOT_ELIGIBLE": 11,
+      "ELIGIBLE": 16
+    },
+    "R22-MBA-PASS": {
+      "NOT_APPLICABLE": 327,
+      "INSUFFICIENT_RECORD": 19,
+      "ELIGIBLE": 22,
+      "NOT_ELIGIBLE": 4
+    },
+    "R23-MCA-GROUP-PASS": {
+      "NOT_APPLICABLE": 321,
+      "ELIGIBLE": 21,
+      "INSUFFICIENT_RECORD": 17,
+      "NOT_ELIGIBLE": 13
+    },
+    "R24-INTERDISC-MASTERS": {
+      "NOT_APPLICABLE": 290,
+      "NOT_ELIGIBLE": 38,
+      "ELIGIBLE": 21,
+      "INSUFFICIENT_RECORD": 23
+    },
+    "R25-BTECH-PRACTICAL-40": {
+      "ELIGIBLE": 11,
+      "INSUFFICIENT_RECORD": 26,
+      "NOT_APPLICABLE": 331,
+      "NOT_ELIGIBLE": 4
+    },
+    "R26-BTECH-PASS": {
+      "ELIGIBLE": 14,
+      "NOT_ELIGIBLE": 7,
+      "NOT_APPLICABLE": 331,
+      "INSUFFICIENT_RECORD": 20
+    },
+    "R27-ARCH-CIA-50": {
+      "NOT_APPLICABLE": 326,
+      "INSUFFICIENT_RECORD": 23,
+      "ELIGIBLE": 15,
+      "NOT_ELIGIBLE": 8
+    },
+    "R28-ARCH-PASS": {
+      "NOT_APPLICABLE": 326,
+      "INSUFFICIENT_RECORD": 21,
+      "NOT_ELIGIBLE": 16,
+      "ELIGIBLE": 9
+    },
+    "R29-ARCH-STUDIO-SEQ": {
+      "NOT_APPLICABLE": 305,
+      "INSUFFICIENT_RECORD": 55,
+      "ELIGIBLE": 8,
+      "NOT_ELIGIBLE": 4
+    },
+    "R30-ARCH-INTERNSHIP": {
+      "NOT_APPLICABLE": 305,
+      "INSUFFICIENT_RECORD": 57,
+      "ELIGIBLE": 6,
+      "NOT_ELIGIBLE": 4
+    },
+    "R31-PG-PROGRAMME-50": {
+      "NOT_APPLICABLE": 138,
+      "ELIGIBLE": 35,
+      "NOT_ELIGIBLE": 36,
+      "INSUFFICIENT_RECORD": 163
+    },
+    "R32-PRACTICAL-ESE-MIN": {
+      "NOT_ELIGIBLE": 46,
+      "ELIGIBLE": 199,
+      "INSUFFICIENT_RECORD": 127
+    },
+    "R33-IMPROVEMENT": {
+      "NOT_APPLICABLE": 251,
+      "INSUFFICIENT_RECORD": 35,
+      "ELIGIBLE": 37,
+      "NOT_ELIGIBLE": 49
+    },
+    "R34-ESE-FAIL-REPEAT-ESE-ONLY": {
+      "NOT_APPLICABLE": 253,
+      "NOT_ELIGIBLE": 65,
+      "ELIGIBLE": 30,
+      "INSUFFICIENT_RECORD": 24
+    },
+    "R35-SUPP-MAX-3": {
+      "NOT_ELIGIBLE": 34,
+      "ELIGIBLE": 325,
+      "INSUFFICIENT_RECORD": 13
+    },
+    "R36-SUPP-2023-ELIG": {
+      "NOT_APPLICABLE": 106,
+      "INSUFFICIENT_RECORD": 185,
+      "ELIGIBLE": 68,
+      "NOT_ELIGIBLE": 13
+    },
+    "R37-SUPP-2024-ELIG": {
+      "ELIGIBLE": 29,
+      "INSUFFICIENT_RECORD": 98,
+      "NOT_APPLICABLE": 239,
+      "NOT_ELIGIBLE": 6
+    },
+    "R38-MAX-DURATION-7Y": {
+      "ELIGIBLE": 275,
+      "INSUFFICIENT_RECORD": 30,
+      "NOT_ELIGIBLE": 67
+    },
+    "R39-SUPP-APPLICATION": {
+      "ELIGIBLE": 84,
+      "NOT_ELIGIBLE": 38,
+      "INSUFFICIENT_RECORD": 250
+    },
+    "R40-SUPP-FINAL-PENULTIMATE": {
+      "NOT_ELIGIBLE": 31,
+      "ELIGIBLE": 83,
+      "INSUFFICIENT_RECORD": 258
+    },
+    "R41-SUPP-FINAL-ODD": {
+      "ELIGIBLE": 99,
+      "INSUFFICIENT_RECORD": 245,
+      "NOT_ELIGIBLE": 28
+    },
+    "R42-SUPP-FINAL-FAIL": {
+      "ELIGIBLE": 85,
+      "INSUFFICIENT_RECORD": 249,
+      "NOT_ELIGIBLE": 38
+    },
+    "R43-MBA-SUPP": {
+      "NOT_APPLICABLE": 327,
+      "INSUFFICIENT_RECORD": 36,
+      "ELIGIBLE": 7,
+      "NOT_ELIGIBLE": 2
+    },
+    "R45-CIA-REPEAT-LIMITS": {
+      "NOT_ELIGIBLE": 68,
+      "INSUFFICIENT_RECORD": 254,
+      "ELIGIBLE": 50
+    },
+    "R50-YEAR1-TO-YEAR3": {
+      "ELIGIBLE": 50,
+      "NOT_ELIGIBLE": 83,
+      "NOT_APPLICABLE": 209,
+      "INSUFFICIENT_RECORD": 30
+    },
+    "R51-YEAR2-TO-YEAR4": {
+      "ELIGIBLE": 51,
+      "NOT_ELIGIBLE": 83,
+      "NOT_APPLICABLE": 209,
+      "INSUFFICIENT_RECORD": 29
+    }
+  }
+}

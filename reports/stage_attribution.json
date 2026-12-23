@@ -1,0 +1,368 @@
+{
+  "teacher_forced_decide": {
+    "passed": 204,
+    "total": 220,
+    "rate": 0.9273,
+    "failures": [
+      "G-011:R05-MSE-DEPUTATION",
+      "G-026:R20-PSY-CIA-50",
+      "G-027:R20-PSY-CIA-50",
+      "G-034:R21-PSY-PASS-BATCH",
+      "G-098:R28-ARCH-PASS",
+      "G-103:R28-ARCH-PASS",
+      "G-107:R28-ARCH-PASS",
+      "G-128:R34-ESE-FAIL-REPEAT-ESE-ONLY",
+      "G-149:R38-MAX-DURATION-7Y",
+      "G-165:R43-MBA-SUPP",
+      "G-169:R43-MBA-SUPP",
+      "XD-24",
+      "XD-26",
+      "XD-27",
+      "XD-28",
+      "XD-34"
+    ],
+    "by_clause": {
+      "R01-MSE-ATT-75": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "R02-MSE-REPEAT-FEE": {
+        "passed": 4,
+        "total": 6,
+        "rate": 0.6667
+      },
+      "R04-MSE-REPEAT-LIMIT": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      },
+      "R05-MSE-DEPUTATION": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667
+      },
+      "R06-MSE-HALLTICKET": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R07-EXAM-DRESS": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R08-ESE-ATT-OVERALL-85": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "R09-ESE-ATT-PER-COURSE-75": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R11-ESE-NO-DUES": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "R12-ESE-HALLTICKET": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R19-70-30-CIA-40": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667
+      },
+      "R20-PSY-CIA-50": {
+        "passed": 6,
+        "total": 8,
+        "rate": 0.75
+      },
+      "R21-PSY-PASS-BATCH": {
+        "passed": 10,
+        "total": 11,
+        "rate": 0.9091
+      },
+      "R22-MBA-PASS": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "R23-MCA-GROUP-PASS": {
+        "passed": 19,
+        "total": 19,
+        "rate": 1.0
+      },
+      "R24-INTERDISC-MASTERS": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "R25-BTECH-PRACTICAL-40": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "R26-BTECH-PASS": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "R27-ARCH-CIA-50": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "R28-ARCH-PASS": {
+        "passed": 11,
+        "total": 15,
+        "rate": 0.7333
+      },
+      "R29-ARCH-STUDIO-SEQ": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "R30-ARCH-INTERNSHIP": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "R31-PG-PROGRAMME-50": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "R32-PRACTICAL-ESE-MIN": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R33-IMPROVEMENT": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "R34-ESE-FAIL-REPEAT-ESE-ONLY": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333
+      },
+      "R35-SUPP-MAX-3": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "R36-SUPP-2023-ELIG": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "R37-SUPP-2024-ELIG": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "R38-MAX-DURATION-7Y": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      },
+      "R39-SUPP-APPLICATION": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R40-SUPP-FINAL-PENULTIMATE": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R41-SUPP-FINAL-ODD": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R42-SUPP-FINAL-FAIL": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "R43-MBA-SUPP": {
+        "passed": 4,
+        "total": 6,
+        "rate": 0.6667
+      },
+      "R45-CIA-REPEAT-LIMITS": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "R50-YEAR1-TO-YEAR3": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "R51-YEAR2-TO-YEAR4": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      }
+    },
+    "by_verdict": {
+      "ELIGIBLE": {
+        "passed": 62,
+        "total": 68,
+        "rate": 0.9118
+      },
+      "INSUFFICIENT_RECORD": {
+        "passed": 82,
+        "total": 85,
+        "rate": 0.9647
+      },
+      "NOT_APPLICABLE": {
+        "passed": 9,
+        "total": 9,
+        "rate": 1.0
+      },
+      "NOT_ELIGIBLE": {
+        "passed": 51,
+        "total": 57,
+        "rate": 0.8947
+      },
+      "REFER_TO_AUTHORITY": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0
+      }
+    },
+    "by_programme": {
+      "Architecture": {
+        "passed": 21,
+        "total": 25,
+        "rate": 0.84
+      },
+      "BA": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0
+      },
+      "BTech": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "MA Economics": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "MBA": {
+        "passed": 15,
+        "total": 17,
+        "rate": 0.8824
+      },
+      "MCA": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "MSc(CS)": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "MSc(DS)": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "PG": {
+        "passed": 16,
+        "total": 17,
+        "rate": 0.9412
+      },
+      "Psychology": {
+        "passed": 19,
+        "total": 23,
+        "rate": 0.8261
+      },
+      "UG": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "unknown": {
+        "passed": 77,
+        "total": 81,
+        "rate": 0.9506
+      }
+    },
+    "confusion_matrix": {
+      "NOT_ELIGIBLE": {
+        "NOT_ELIGIBLE": 51,
+        "ELIGIBLE": 4,
+        "INSUFFICIENT_RECORD": 2
+      },
+      "ELIGIBLE": {
+        "ELIGIBLE": 62,
+        "NOT_ELIGIBLE": 6
+      },
+      "INSUFFICIENT_RECORD": {
+        "INSUFFICIENT_RECORD": 82,
+        "ELIGIBLE": 2,
+        "NOT_APPLICABLE": 1
+      },
+      "REFER_TO_AUTHORITY": {
+        "ELIGIBLE": 1
+      },
+      "NOT_APPLICABLE": {
+        "NOT_APPLICABLE": 9
+      }
+    }
+  },
+  "teacher_forced_aggregate": {
+    "passed": 12,
+    "total": 12,
+    "rate": 1.0,
+    "failures": [],
+    "by_topic": {
+      "course_pass": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "ese_eligibility": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "mse_eligibility": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "mse_repeat": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "promotion": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "supplementary": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      }
+    }
+  },
+  "model_sha256": "3a06ff9d8dae7f7b32f3a0380ac29291991c4772046a28771c1b7e4924f3bd2f",
+  "gguf": "models/downloads/gguf_q8/Qwen2.5-1.5B-Instruct.Q8_0.gguf"
+}

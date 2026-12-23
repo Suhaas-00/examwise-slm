@@ -1,0 +1,21 @@
+schema: 1
+applies_from_dsl_extension: "NOT BUILT (not approved)"
+versions:
+  - version: "v2026.1"
+    state: "ACTIVE"
+    source_documents:
+      - name: "spec/rules.yml"
+        sha256: "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414"
+    rules_sha256: "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414"
+    compiled_sha256: "521c30fcea87872d7d3a593f7e6f843a47d8b7773bd5769180e1ddf1cc07b9a1"
+    author: "exam-office-author"
+    verifier: "Suhaas"
+    verified_on: "2026-12-14"
+    effective_from: "2026-01-01"
+    effective_to: null
+    changed_clauses:
+      - "INITIAL_BASELINE"
+    golden_ok: true
+    gates_ok: false
+    gate_note: "E-SUIT-001 overridden by user ('Short of time'); aggregate_e2e=15/15->14/15, policy=6/6"
+    trained_model_sha256: "6f2144ee408e75da84593fa0f266d7017c50a085edca7ef723ec421fec033e09"

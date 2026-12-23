@@ -1,0 +1,2 @@
+# Allowed numeric comparisons in web/ and src/elig/api/ (CP-E3-6).
+# Format: <relative_path>:<line_number>  # <reason>

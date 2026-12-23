@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.gradio/
+models/
+New folder/
+data/records.db
+reports/audit.jsonl
+.agent/ERROR.md

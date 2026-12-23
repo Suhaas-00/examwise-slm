@@ -1,0 +1,24 @@
+{
+  "golden_cases": 183,
+  "golden_disagreements": [
+    {
+      "case": 9,
+      "clause": "R04-MSE-REPEAT-LIMIT",
+      "golden": "INSUFFICIENT_RECORD",
+      "compiled_rules_say": "ELIGIBLE",
+      "golden_reason": "R04 limit depends on programme duration (programme_duration is not in the record schema), so the limit cannot be determined.",
+      "oracle_explanation": "R04-MSE-REPEAT-LIMIT: requirement met. repeat_mse_attempts_used 1 is at most 3.",
+      "accepted": true
+    }
+  ],
+  "extra_cases": 38,
+  "extra_disagreements": [],
+  "sha256": {
+    "rules.yml": "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414",
+    "rules.compiled.yml": "6bce93700e8c3481754f639e2759530e494364a7311e0ee7cd97bea85e8dd796",
+    "test.json": "693533d1df42a5b726878428431593c68abdb4df7b509505f4893b00fff0e4be",
+    "test_extra.json": "eedf2b63248f464ad7a0cc50d37c625dd773199d2430ff7521c8354cd1d618df",
+    "decisions.yml": "e9c9c27e4136539ce847300f203e127ebffc374f7c6a70a1f57ec8607bca93ae"
+  },
+  "result": "AGREE"
+}

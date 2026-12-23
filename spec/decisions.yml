@@ -1,0 +1,35 @@
+# =============================================================================
+# decisions.yml : recorded decisions about the golden benchmark.
+# !!! EVERY ENTRY BELOW WAS MADE BY THE ASSISTANT UNDER DELEGATION, NOT BY A HUMAN REVIEWER !!!
+# Delegation: on 2026-11-23 the user wrote: "do the things on your own and start working to complete the project".
+# To reverse any entry: empty the list and re-run Phases 03-08 (the state machine will mark them stale).
+# =============================================================================
+accepted_golden_disagreements: [9]   # option B of FLAGS.md F-01 (confirmed by Suhaas on 2026-12-13)
+golden_moved_to_training: []         # D9 not used: the 8 low-coverage clauses are tested as unseen clauses
+extra_moved_to_training: []
+golden_verified_by: "Suhaas"
+golden_verified_on: 2026-12-13
+evidence:
+  - sentence: "do the things on your own and start working to complete the project"
+    date: 2026-11-23
+    applied_as: "ACCEPT GOLDEN DISAGREEMENT 9 (assistant's choice), GOLDEN VERIFIED (assistant, delegated)"
+  - sentence: "Accept the disagreement, VERIFIED by Suhaas on 2026-12-13,Confirm"
+    date: 2026-12-13
+    applied_as: "ACCEPT GOLDEN DISAGREEMENT 9, VERIFIED by Suhaas on 2026-12-13"
+  - sentence: "GOLDEN VERIFIED by Suhaas on 2026-12-13 : conversations.yml"
+    date: 2026-12-13
+    applied_as: "GOLDEN VERIFIED by Suhaas on 2026-12-13: spec/golden/conversations.yml"
+  - sentence: "GATES CONFIRMED by Suhaas on 2026-12-14 : 100%"
+    date: 2026-12-14
+    applied_as: "GATES CONFIRMED by Suhaas on 2026-12-14: 100% (E-SUIT-001 remains open on Q8_0)"
+  - sentence: "DECISION D-2- local accounts, DECISION D-12- 7 days , GOLDEN VERIFIED by Suhaas on 2026-12-14: security.yml, rbac_matrix.yml"
+    date: 2026-12-14
+    applied_as: "D-2: local accounts; D-12: 7 days; GOLDEN VERIFIED by Suhaas on 2026-12-14: security.yml, rbac_matrix.yml"
+  - sentence: "1. Fix / 2. RULES VERIFIED by Suhaas on 2026-12-14"
+    date: 2026-12-14
+    applied_as: "E-SUIT-001 FIX: upgraded Colab notebook to Qwen2.5-3B-Instruct; recorded RULES VERIFIED by Suhaas on 2026-12-14 (for E5 after E0 completes)"
+    why_case_9: >
+      Golden case 9 expects INSUFFICIENT_RECORD because 'programme_duration is not in the record schema'.
+      rules.yml R04 carries a human override that sets the limit from programme_level alone (UG 3, PG 1),
+      and programme_level IS in the schema. The more specific rule text is followed; the golden case is NOT edited
+      (it is the user's file). The case stays listed in every evaluation report as an accepted disagreement.

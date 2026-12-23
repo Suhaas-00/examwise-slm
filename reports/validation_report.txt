@@ -1,0 +1,8 @@
+*** DRAFT MODE: rules.compiled.yml is an unverified AI draft ***
+FLAG F-04: 11 compiled clauses read fields that are NOT in record_schema.json (rule_fields.*): ['R29-ARCH-STUDIO-SEQ', 'R30-ARCH-INTERNSHIP', 'R31-PG-PROGRAMME-50', 'R36-SUPP-2023-ELIG', 'R37-SUPP-2024-ELIG', 'R39-SUPP-APPLICATION', 'R40-SUPP-FINAL-PENULTIMATE', 'R41-SUPP-FINAL-ODD', 'R42-SUPP-FINAL-FAIL', 'R43-MBA-SUPP', 'R45-CIA-REPEAT-LIMITS']. Against a schema-conformant record store they always return INSUFFICIENT_RECORD.
+FLAG F-08: rules.yml has no clauses with ids ['R03', 'R13', 'R14', 'R15', 'R16', 'R18', 'R47', 'R48', 'R49']. Intentional?
+FLAG F-10: 4 rules.yml clauses are not executable and are answered as policy text only: ['R10-ESE-ATT-SHORTAGE-FINE', 'R17-SUPP-ATT', 'R44-CIA-REPEAT-PROCEDURE', 'R46-CIA-REPEAT-WINDOWS']
+FLAG F-06: blocked clauses (missing resource): ['R19-70-30-CIA-40']
+FLAG F-00: compiled rules are an UNVERIFIED AI draft
+FLAG F-07: compiled clauses with NO case in your test.json: ['R09-ESE-ATT-PER-COURSE-75', 'R11-ESE-NO-DUES', 'R12-ESE-HALLTICKET', 'R32-PRACTICAL-ESE-MIN']. (Covered only by this kit's extra cases: ['R09-ESE-ATT-PER-COURSE-75', 'R11-ESE-NO-DUES', 'R12-ESE-HALLTICKET', 'R32-PRACTICAL-ESE-MIN']; no case at all: [])
+SPEC OK

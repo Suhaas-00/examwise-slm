@@ -1,0 +1,13 @@
+status: CONFIRMED
+confirmed_by: "Suhaas"
+confirmed_on: "2026-12-14"
+schema: 1
+chips:
+  - label: "Check MSE eligibility"
+    prompt: "Can I write the MSE for CS301?"
+  - label: "Check ESE eligibility"
+    prompt: "Can I write the ESE for CS301?"
+  - label: "What is the shortage fine?"
+    prompt: "What is the attendance shortage fine?"
+  - label: "Check promotion rules"
+    prompt: "Am I eligible for promotion to the next year?"

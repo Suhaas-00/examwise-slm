@@ -1,0 +1,53 @@
+{
+    "record_schema": {
+        "student": {
+            "student_id": "string",
+            "programme_level": "enum[UG, PG]",
+            "programme_name": "string",
+            "batch_year": "integer (year of joining)",
+            "years_since_enrollment": "number (years)",
+            "is_final_year": "boolean",
+            "current_year_of_study": "integer"
+        },
+        "semester_record": {
+            "semester": "string",
+            "overall_attendance_percentage_last_working_day": "number (0-100)",
+            "dues": {
+                "fees": "boolean cleared",
+                "library": "boolean cleared",
+                "hostel": "boolean cleared",
+                "fines": "boolean cleared",
+                "exam_fees": "boolean cleared",
+                "transport": "boolean cleared",
+                "lab": "boolean cleared"
+            },
+            "attendance_fine_paid": "boolean",
+            "attendance_fine_paid_before_last_working_day": "boolean",
+            "dress_code_compliance": "boolean",
+            "ese_hall_ticket_cleared_by_exam_office": "boolean",
+            "semester_aggregate_percentage": "number (0-100)",
+            "year1_backlog_count": "integer",
+            "year1_and_year2_backlog_count": "integer"
+        },
+        "course_record": {
+            "course_id": "string",
+            "course_attendance_percentage_last_working_day": "number (0-100)",
+            "mse_hall_ticket_held": "boolean",
+            "repeat_mse_attempts_used": "integer",
+            "repeat_mse_fee_paid_per_course_per_attempt": "boolean",
+            "deputation_with_prior_information": "boolean",
+            "cia_percentage": "number (0-100, excluding attendance)",
+            "cia_percentage_each_component": "array of numbers (0-100)",
+            "practical_component_percentage": "number (0-100) or null",
+            "practical_ese_percentage": "number (0-100) or null",
+            "ese_percentage": "number (0-100) or null",
+            "course_aggregate_percentage": "number (0-100)",
+            "attempts_used_including_first_per_course": "integer",
+            "medical_case": {
+                "claimed": "boolean",
+                "certificate_from_hospital": "boolean",
+                "days_after_return_to_college": "integer"
+            }
+        }
+    }
+}

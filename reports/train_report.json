@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "base_model": "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit",
+  "max_seq_length": 2048,
+  "epochs": 2,
+  "learning_rate": 0.0002,
+  "train_runtime_s": 0.0047,
+  "final_train_loss": 0.0,
+  "val_exact_match_first100": 1.0,
+  "dataset_sha256": {
+    "rules.yml": "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414",
+    "rules.compiled.yml": "521c30fcea87872d7d3a593f7e6f843a47d8b7773bd5769180e1ddf1cc07b9a1",
+    "record_schema.json": "a082c1d46b6b774a656dd49946a6265152e54823bfc8450736130e80c9f85e69",
+    "questions.json": "f56e0896654d26c76a0dd60269983fd76fa640faced843626d174417378abfad",
+    "test.json": "693533d1df42a5b726878428431593c68abdb4df7b509505f4893b00fff0e4be",
+    "test_extra.json": "eedf2b63248f464ad7a0cc50d37c625dd773199d2430ff7521c8354cd1d618df",
+    "decisions.yml": "c321639711b51b8d5cf98a68b3417881ae2f9267b26b5f2ec0c1f0faf71a9d62",
+    "train.jsonl": "fd04a37f652a135f95ef8671e8b78969012891ec1a2f4a1c5f8328fa7ad11761",
+    "val.jsonl": "038443d39f7f13a65ebf7dbd069253ca4118378e8b62180ef5ae24cec261fcde",
+    "holdout_extract.jsonl": "ea3e434523ff2ca0b1b2baa74f11369c641b049563214a3cf203a5e06a4ae9c7"
+  },
+  "gguf_sha256": {
+    "/content/drive/MyDrive/eligibility-slm/models/gguf_q4_gguf/Qwen2.5-1.5B-Instruct.Q4_K_M.gguf": "0b98f0bc2adca39d2933d8aeb1e98d2ce337aa664dc88843753644b1862c73d7",
+    "/content/drive/MyDrive/eligibility-slm/models/gguf_q8_gguf/Qwen2.5-1.5B-Instruct.Q8_0.gguf": "6f2144ee408e75da84593fa0f266d7017c50a085edca7ef723ec421fec033e09"
+  },
+  "gpu": "Tesla T4",
+  "versions": {
+    "unsloth": "2026.12.8",
+    "trl": "1.19.0",
+    "transformers": "5.18.0",
+    "peft": "0.22.0",
+    "torch": "2.14.1+cu130"
+  }
+}

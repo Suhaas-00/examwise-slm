@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Exam Eligibility Assistant{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body class="{% if data_kind == 'SYNTHETIC_DEMO' %}mode-demo{% else %}mode-official{% endif %}">
+  {% if data_kind == 'SYNTHETIC_DEMO' %}
+  <div class="demo-banner" role="status">
+    SYNTHETIC DEMONSTRATION DATA - NOT OFFICIAL RECORDS
+  </div>
+  {% endif %}
+  <header class="topbar">
+    <div class="brand">Exam Eligibility Assistant</div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/" {% if active_page == 'chat' %}aria-current="page"{% endif %}>Chat</a>
+      <a href="/record" {% if active_page == 'record' %}aria-current="page"{% endif %}>My Record</a>
+      <a href="/history" {% if active_page == 'history' %}aria-current="page"{% endif %}>History</a>
+    </nav>
+    <div>
+      {% if data_kind == 'OFFICIAL' %}
+      <span class="official-badge">Official record - as of {{ as_of or 'unknown' }}</span>
+      {% else %}
+      <span class="muted">Student: {{ student_id }} | Semester: {{ semester }}</span>
+      {% endif %}
+    </div>
+  </header>
+  <main class="container">
+    <div id="live-status" class="muted" aria-live="polite"></div>
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

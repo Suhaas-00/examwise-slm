@@ -1,0 +1,133 @@
+status: CONFIRMED
+confirmed_by: "Suhaas"
+confirmed_on: "2026-12-14"
+schema: 1
+fields:
+  record:
+    label: "Student academic record"
+    owner: "Examination office"
+    action: "Contact the examination office to verify your enrolment and course registration."
+  programme_list_70_30:
+    label: "70/30 CIA-ESE split programme list"
+    owner: "TO_CONFIRM"
+    action: "Programme split classification is pending confirmation from the academic office."
+  student.student_id:
+    label: "Student ID"
+    owner: "Admissions / Registrar"
+  student.programme_level:
+    label: "Programme level (UG/PG)"
+    owner: "Admissions / Registrar"
+  student.programme_name:
+    label: "Programme name"
+    owner: "Admissions / Registrar"
+  student.batch_year:
+    label: "Batch year"
+    owner: "Admissions / Registrar"
+  student.years_since_enrollment:
+    label: "Years since enrollment"
+    owner: "TO_CONFIRM"
+  course_record.course_attendance_percentage_last_working_day:
+    label: "Course attendance percentage"
+    owner: "Course faculty / ERP attendance"
+  course_record.cia_percentage:
+    label: "Course CIA percentage"
+    owner: "Course faculty"
+  course_record.cia_percentage_each_component:
+    label: "CIA component percentages"
+    owner: "Course faculty"
+  course_record.ese_percentage:
+    label: "Course ESE percentage"
+    owner: "Examination office"
+  course_record.course_aggregate_percentage:
+    label: "Course aggregate percentage"
+    owner: "Examination office"
+  course_record.practical_component_percentage:
+    label: "Practical component percentage"
+    owner: "Course faculty"
+  course_record.practical_ese_percentage:
+    label: "Practical ESE percentage"
+    owner: "Examination office"
+  course_record.mse_hall_ticket_held:
+    label: "MSE hall ticket status"
+    owner: "Examination office"
+  course_record.deputation_with_prior_information:
+    label: "University deputation approval"
+    owner: "TO_CONFIRM"
+  course_record.repeat_mse_attempts_used:
+    label: "Repeat MSE attempts used"
+    owner: "Examination office"
+  course_record.repeat_mse_fee_paid_per_course_per_attempt:
+    label: "Repeat MSE fee payment status"
+    owner: "Accounts / Finance"
+  course_record.attempts_used_including_first_per_course:
+    label: "Course attempts used"
+    owner: "Examination office"
+  semester_record.overall_attendance_percentage_last_working_day:
+    label: "Overall semester attendance percentage"
+    owner: "ERP attendance"
+  semester_record.dress_code_compliance:
+    label: "Exam dress code compliance"
+    owner: "Examination office"
+  semester_record.ese_hall_ticket_cleared_by_exam_office:
+    label: "ESE hall ticket clearance"
+    owner: "Examination office"
+  semester_record.semester_aggregate_percentage:
+    label: "Semester aggregate percentage"
+    owner: "Examination office"
+  semester_record.year1_backlog_count:
+    label: "Year 1 backlog count"
+    owner: "Examination office"
+  semester_record.year1_and_year2_backlog_count:
+    label: "Year 1 & Year 2 backlog count"
+    owner: "Examination office"
+  semester_record.dues.fees:
+    label: "Tuition fee dues"
+    owner: "Accounts / Finance"
+  semester_record.dues.library:
+    label: "Library dues"
+    owner: "Library"
+  semester_record.dues.hostel:
+    label: "Hostel dues"
+    owner: "Hostel office"
+  semester_record.dues.fines:
+    label: "Fines dues"
+    owner: "Accounts / Finance"
+  semester_record.dues.exam_fees:
+    label: "Exam fee dues"
+    owner: "Examination office"
+  semester_record.dues.transport:
+    label: "Transport dues"
+    owner: "Transport office"
+  semester_record.dues.lab:
+    label: "Lab dues"
+    owner: "Department / Lab"
+  rule_fields.application_submitted_before_deadline:
+    label: "Application submitted before deadline"
+    owner: "TO_CONFIRM"
+  rule_fields.courses_in_cia_repeat:
+    label: "Courses in CIA repeat"
+    owner: "TO_CONFIRM"
+  rule_fields.failed_ese_courses_count:
+    label: "Failed ESE courses count"
+    owner: "TO_CONFIRM"
+  rule_fields.failed_final_semester_courses:
+    label: "Failed final semester courses"
+    owner: "TO_CONFIRM"
+  rule_fields.failed_trimester_number:
+    label: "Failed trimester number"
+    owner: "TO_CONFIRM"
+  rule_fields.final_year_odd_semester_backlog:
+    label: "Final year odd semester backlog"
+    owner: "TO_CONFIRM"
+  rule_fields.in_final_semester_with_penultimate_backlog:
+    label: "In final semester with penultimate backlog"
+    owner: "TO_CONFIRM"
+  rule_fields.previous_major_studio_passed:
+    label: "Previous major studio passed"
+    owner: "TO_CONFIRM"
+  rule_fields.programme_aggregate_percentage:
+    label: "Programme aggregate percentage"
+    owner: "TO_CONFIRM"
+  rule_fields.semester_9_internship_passed:
+    label: "Semester 9 internship passed"
+    owner: "TO_CONFIRM"

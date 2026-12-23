@@ -1,0 +1,66 @@
+{% if result.kind == 'error' %}
+<article class="card failure-card">
+  <h2>Unable to complete check</h2>
+  <p>{{ result.text }}</p>
+  <p class="muted">Ticket reference: {{ result.ticket_id or 'unavailable' }}</p>
+</article>
+{% elif result.kind == 'verdict' %}
+<article class="card result-card" data-verdict="{{ result.verdict }}">
+  <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+    <span class="verdict-chip verdict-{{ result.verdict }}">
+      <span aria-hidden="true">{{ verdict_icons.get(result.verdict, '[?]') }}</span>
+      <span>{{ verdict_labels.get(result.verdict, result.verdict) }}</span>
+    </span>
+    {% if data_kind == 'SYNTHETIC_DEMO' %}
+    <span class="demo-tag">DEMO</span>
+    {% endif %}
+    {% if data_kind == 'OFFICIAL' %}
+    <button type="button" class="no-print" data-action="print" onclick="window.print()">Print</button>
+    <button type="button" class="no-print" data-action="export">Export</button>
+    {% endif %}
+  </div>
+  <p>{{ result.text }}</p>
+  {% if result.per_clause %}
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Clause</th>
+        <th scope="col">Status</th>
+        <th scope="col">Why (SLM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in result.per_clause %}
+      <tr>
+        <td>{{ c.clause }}</td>
+        <td>
+          <span class="verdict-chip verdict-{{ c.verdict }}">
+            <span aria-hidden="true">{{ verdict_icons.get(c.verdict, '[?]') }}</span>
+            <span>{{ verdict_labels.get(c.verdict, c.verdict) }}</span>
+          </span>
+        </td>
+        <td>{{ c.explanation }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  {% if missing_items %}
+  <div class="missing-panel">
+    <strong>Missing information ({{ missing_items|length }})</strong>
+    <ul>
+      {% for m in missing_items %}
+      <li>{{ m.label }} — Owner: {{ m.owner }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</article>
+{% else %}
+<article class="card result-card">
+  {% if data_kind == 'SYNTHETIC_DEMO' %}
+  <span class="demo-tag">DEMO</span>
+  {% endif %}
+  <p>{{ result.text }}</p>
+</article>
+{% endif %}

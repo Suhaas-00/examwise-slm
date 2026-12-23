@@ -1,0 +1,18 @@
+{
+  "gguf": "models/gguf/eligibility-slm.Q8_0.gguf",
+  "gguf_sha256": "6f2144ee408e75da84593fa0f266d7017c50a085edca7ef723ec421fec033e09",
+  "n": 60,
+  "json_equal_rate": 0.9833333333333333,
+  "invalid_json": 0,
+  "by_task": {
+    "TASK=EXTRACT": 1.0,
+    "TASK=DECIDE": 0.9565217391304348,
+    "TASK=AGGREGATE": 1.0,
+    "TASK=POLICY": 1.0
+  },
+  "latency_mean_s": 12.346,
+  "latency_max_s": 27.945,
+  "notebook_val_exact_match_first100": 1.0,
+  "sha_in_train_report": true,
+  "template_parity_suspect": false
+}

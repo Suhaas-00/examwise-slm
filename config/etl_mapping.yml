@@ -1,0 +1,42 @@
+status: DRAFT
+schema: 1
+source_system: "UNCONFIRMED (awaiting ETL SOURCE CONFIRMED)"
+quality_thresholds:
+  max_row_drop_pct: 50
+  max_null_jump_pct: 30
+primary_key: [student_id, semester, course]
+allowlist:
+  student_id: student.student_id
+  semester: "__semester__"
+  course: "__course__"
+  programme_level: student.programme_level
+  programme_name: student.programme_name
+  batch_year: student.batch_year
+  years_since_enrollment: student.years_since_enrollment
+  course_attendance_percentage_last_working_day: course_record.course_attendance_percentage_last_working_day
+  overall_attendance_percentage_last_working_day: semester_record.overall_attendance_percentage_last_working_day
+  cia_percentage: course_record.cia_percentage
+  ese_percentage: course_record.ese_percentage
+  course_aggregate_percentage: course_record.course_aggregate_percentage
+  mse_hall_ticket_held: course_record.mse_hall_ticket_held
+  ese_hall_ticket_cleared_by_exam_office: semester_record.ese_hall_ticket_cleared_by_exam_office
+  dress_code_compliance: semester_record.dress_code_compliance
+percentage_fields:
+  - course_record.course_attendance_percentage_last_working_day
+  - semester_record.overall_attendance_percentage_last_working_day
+  - course_record.cia_percentage
+  - course_record.ese_percentage
+  - course_record.course_aggregate_percentage
+derived_fields_d11:
+  status: UNMAPPED_D11
+  fields:
+    - rule_fields.application_submitted_before_deadline
+    - rule_fields.courses_in_cia_repeat
+    - rule_fields.failed_ese_courses_count
+    - rule_fields.failed_final_semester_courses
+    - rule_fields.failed_trimester_number
+    - rule_fields.final_year_odd_semester_backlog
+    - rule_fields.in_final_semester_with_penultimate_backlog
+    - rule_fields.previous_major_studio_passed
+    - rule_fields.programme_aggregate_percentage
+    - rule_fields.semester_9_internship_passed

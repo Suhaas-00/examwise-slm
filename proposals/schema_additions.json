@@ -1,0 +1,23 @@
+{
+  "status": "PROPOSAL ONLY. Not applied. record_schema.json is your file and the agent never edits it (FLAGS.md F-04).",
+  "why": "Your rules and golden cases use these 10 fields under a `rule_fields` key, but record_schema.json does not define them. Against a schema-conformant record store, 11 clauses always return INSUFFICIENT_RECORD.",
+  "placement_is_your_call": "Suggested sections below follow where each fact naturally lives; the kit currently stores rule_fields.* as semester-level facts.",
+  "proposed_additions": {
+    "student": {
+      "programme_aggregate_percentage": "number (0-100)  [R31]",
+      "semester_9_internship_passed": "boolean  [R30]",
+      "previous_major_studio_passed": "boolean  [R29]"
+    },
+    "semester_record": {
+      "failed_ese_courses_count": "integer  [R36, R37]",
+      "application_submitted_before_deadline": "boolean  [R39]",
+      "in_final_semester_with_penultimate_backlog": "boolean  [R40]",
+      "final_year_odd_semester_backlog": "boolean  [R41]",
+      "failed_final_semester_courses": "boolean  [R42]",
+      "failed_trimester_number": "integer  [R43]",
+      "courses_in_cia_repeat": "integer  [R45]"
+    }
+  },
+  "also_needed_for_F09": {"course_record": {"course_type": "enum[theory, practical, theory_and_practical]  [R25, R26, R32]"}},
+  "if_you_accept": "Tell the agent: move these from source=rule_fields to source=schema in rules.compiled.yml (Phase 01) and update fact_level() so student.* / semester_record.* paths store at the right scope. Phases 01-08 then re-run."
+}

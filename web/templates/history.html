@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}History - Exam Eligibility Assistant{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Conversation History ({{ student_id }})</h1>
+  {% if not turns %}
+  <p class="muted">No turns recorded in this session yet.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Time</th>
+        <th scope="col">Topic</th>
+        <th scope="col">Outcome</th>
+        <th scope="col">Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in turns %}
+      <tr>
+        <td>{{ t.created_at }}</td>
+        <td>{{ t.topic or '-' }}</td>
+        <td>{{ t.outcome }}</td>
+        <td>{{ t.verdict or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endblock %}

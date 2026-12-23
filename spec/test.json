@@ -1,0 +1,2742 @@
+[
+  {
+    "record": {
+      "course_record": {
+        "course_attendance_percentage_last_working_day": 74
+      },
+      "student": {
+        "student_id": "T0001"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R01-MSE-ATT-75",
+    "reason": "course_attendance_percentage_last_working_day=74 fails the condition >= 75 (MSE). Below threshold: not eligible for that course's MSE; may apply for repeat MSE under R02."
+  },
+  {
+    "record": {
+      "course_record": {
+        "course_attendance_percentage_last_working_day": 75
+      },
+      "student": {
+        "student_id": "T0002"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R01-MSE-ATT-75",
+    "reason": "course_attendance_percentage_last_working_day=75 meets the condition >= 75 (MSE)."
+  },
+  {
+    "record": {
+      "course_record": {
+        "course_attendance_percentage_last_working_day": 76
+      },
+      "student": {
+        "student_id": "T0003"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R01-MSE-ATT-75",
+    "reason": "course_attendance_percentage_last_working_day=76 meets the condition >= 75 (MSE)."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0004"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R01-MSE-ATT-75",
+    "reason": "Required field 'course_record.course_attendance_percentage_last_working_day' is absent from the record, so R01-MSE-ATT-75 cannot be evaluated."
+  },
+  {
+    "record": {
+      "course_record": {
+        "course_attendance_percentage_last_working_day": 70,
+        "repeat_mse_fee_paid_per_course_per_attempt": true
+      },
+      "student": {
+        "student_id": "T0005"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R02-MSE-REPEAT-FEE",
+    "reason": "Attendance short for MSE and the prescribed repeat MSE fee is recorded as paid: repeat MSE may be applied for/taken."
+  },
+  {
+    "record": {
+      "course_record": {
+        "course_attendance_percentage_last_working_day": 70,
+        "repeat_mse_fee_paid_per_course_per_attempt": false
+      },
+      "student": {
+        "student_id": "T0006"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R02-MSE-REPEAT-FEE",
+    "reason": "Attendance short for MSE but the prescribed repeat MSE fee is not paid: repeat MSE application is not complete."
+  },
+  {
+    "record": {
+      "course_record": {
+        "repeat_mse_fee_paid_per_course_per_attempt": true
+      },
+      "student": {
+        "student_id": "T0007"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R02-MSE-REPEAT-FEE",
+    "reason": "Required field 'course_record.course_attendance_percentage_last_working_day' is absent from the record, so R02-MSE-REPEAT-FEE cannot be evaluated."
+  },
+  {
+    "record": {
+      "course_record": {
+        "course_attendance_percentage_last_working_day": 70
+      },
+      "student": {
+        "student_id": "T0008"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R02-MSE-REPEAT-FEE",
+    "reason": "Required field 'course_record.repeat_mse_fee_paid_per_course_per_attempt' is absent from the record, so R02-MSE-REPEAT-FEE cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0009"
+      },
+      "course_record": {
+        "repeat_mse_attempts_used": 1
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R04-MSE-REPEAT-LIMIT",
+    "reason": "R04 limit depends on programme duration (programme_duration is not in the record schema), so the limit cannot be determined."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0010"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R04-MSE-REPEAT-LIMIT",
+    "reason": "Required field 'course_record.repeat_mse_attempts_used' is absent."
+  },
+  {
+    "record": {
+      "course_record": {
+        "deputation_with_prior_information": true
+      },
+      "student": {
+        "student_id": "T0011"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "REFER_TO_AUTHORITY",
+    "expected_clause": "R05-MSE-DEPUTATION",
+    "reason": "Absence on permitted deputation with prior information: exemption is decided by the Controller of Examinations."
+  },
+  {
+    "record": {
+      "course_record": {
+        "deputation_with_prior_information": false
+      },
+      "student": {
+        "student_id": "T0012"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R05-MSE-DEPUTATION",
+    "reason": "No prior-information deputation recorded: the R05 exemption does not apply."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0013"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R05-MSE-DEPUTATION",
+    "reason": "Required field 'course_record.deputation_with_prior_information' is absent from the record, so R05-MSE-DEPUTATION cannot be evaluated."
+  },
+  {
+    "record": {
+      "course_record": {
+        "mse_hall_ticket_held": true
+      },
+      "student": {
+        "student_id": "T0014"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R06-MSE-HALLTICKET",
+    "reason": "Hall ticket held: compulsory MSE requirement met."
+  },
+  {
+    "record": {
+      "course_record": {
+        "mse_hall_ticket_held": false
+      },
+      "student": {
+        "student_id": "T0015"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R06-MSE-HALLTICKET",
+    "reason": "Hall ticket not held: compulsory MSE requirement not met."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0016"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R06-MSE-HALLTICKET",
+    "reason": "Required field 'course_record.mse_hall_ticket_held' is absent from the record, so R06-MSE-HALLTICKET cannot be evaluated."
+  },
+  {
+    "record": {
+      "semester_record": {
+        "dress_code_compliance": true
+      },
+      "student": {
+        "student_id": "T0017"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R07-EXAM-DRESS",
+    "reason": "Dress code complied with."
+  },
+  {
+    "record": {
+      "semester_record": {
+        "dress_code_compliance": false
+      },
+      "student": {
+        "student_id": "T0018"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R07-EXAM-DRESS",
+    "reason": "Dress code not complied with (consequence NOT_STATED; treated as requirement not met)."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0019"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R07-EXAM-DRESS",
+    "reason": "Required field 'semester_record.dress_code_compliance' is absent from the record, so R07-EXAM-DRESS cannot be evaluated."
+  },
+  {
+    "record": {
+      "semester_record": {
+        "overall_attendance_percentage_last_working_day": 84
+      },
+      "student": {
+        "student_id": "T0020"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R08-ESE-ATT-OVERALL-85",
+    "reason": "overall_attendance_percentage_last_working_day=84 fails the condition >= 85. Aggregate attendance at end of semester for ESE."
+  },
+  {
+    "record": {
+      "semester_record": {
+        "overall_attendance_percentage_last_working_day": 85
+      },
+      "student": {
+        "student_id": "T0021"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R08-ESE-ATT-OVERALL-85",
+    "reason": "overall_attendance_percentage_last_working_day=85 meets the condition >= 85. Aggregate attendance at end of semester for ESE."
+  },
+  {
+    "record": {
+      "semester_record": {
+        "overall_attendance_percentage_last_working_day": 86
+      },
+      "student": {
+        "student_id": "T0022"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R08-ESE-ATT-OVERALL-85",
+    "reason": "overall_attendance_percentage_last_working_day=86 meets the condition >= 85. Aggregate attendance at end of semester for ESE."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0023"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R08-ESE-ATT-OVERALL-85",
+    "reason": "Required field 'semester_record.overall_attendance_percentage_last_working_day' is absent from the record, so R08-ESE-ATT-OVERALL-85 cannot be evaluated."
+  },
+  {
+    "record": {
+      "course_record": {
+        "cia_percentage": 39
+      },
+      "student": {
+        "student_id": "T0024"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R19-70-30-CIA-40",
+    "reason": "R19 applies only to programmes in a list not present in the source; programme_name is absent."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0025"
+      },
+      "course_record": {
+        "cia_percentage_each_component": [
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R20-PSY-CIA-50",
+    "reason": "Every CIA component at the 50 minimum."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0026"
+      },
+      "course_record": {
+        "cia_percentage_each_component": [
+          49,
+          50,
+          50
+        ]
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R20-PSY-CIA-50",
+    "reason": "A CIA component is 49, below the 50 minimum; pass in each CIA is mandatory for ESE."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0027"
+      },
+      "course_record": {
+        "cia_percentage_each_component": [
+          50,
+          50,
+          49
+        ]
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R20-PSY-CIA-50",
+    "reason": "Last CIA component is 49, below the 50 minimum."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0028"
+      },
+      "course_record": {
+        "cia_percentage_each_component": [
+          51,
+          51,
+          51
+        ]
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R20-PSY-CIA-50",
+    "reason": "Every CIA component above the minimum."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Psychology",
+        "student_id": "T0029"
+      },
+      "course_record": {
+        "cia_percentage_each_component": [
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R20-PSY-CIA-50",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R20-PSY-CIA-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0030"
+      },
+      "course_record": {
+        "cia_percentage_each_component": [
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R20-PSY-CIA-50",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R20-PSY-CIA-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0031"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R20-PSY-CIA-50",
+    "reason": "Required field 'course_record.cia_percentage_each_component' is absent from the record, so R20-PSY-CIA-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "batch_year": 2022,
+        "student_id": "T0032"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 49
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R21-PSY-PASS-BATCH",
+    "reason": "course_aggregate_percentage=49 fails the condition >= 50 (previous batches, CIA+ESE)."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "batch_year": 2022,
+        "student_id": "T0033"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R21-PSY-PASS-BATCH",
+    "reason": "course_aggregate_percentage=50 meets the condition >= 50 (previous batches, CIA+ESE)."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "batch_year": 2022,
+        "student_id": "T0034"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 51
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R21-PSY-PASS-BATCH",
+    "reason": "course_aggregate_percentage=51 meets the condition >= 50 (previous batches, CIA+ESE)."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Psychology",
+        "batch_year": 2022,
+        "student_id": "T0035"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R21-PSY-PASS-BATCH",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R21-PSY-PASS-BATCH cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "batch_year": 2022,
+        "student_id": "T0036"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R21-PSY-PASS-BATCH",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R21-PSY-PASS-BATCH cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0037"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R21-PSY-PASS-BATCH",
+    "reason": "Required field 'student.batch_year' is absent from the record, so R21-PSY-PASS-BATCH cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "batch_year": 2022,
+        "student_id": "T0038"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R21-PSY-PASS-BATCH",
+    "reason": "Required field 'course_record.course_aggregate_percentage' is absent from the record, so R21-PSY-PASS-BATCH cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0039"
+      },
+      "course_record": {
+        "cia_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R22-MBA-PASS",
+    "reason": "cia_percentage=39 fails the condition >= 40. Below minimum: repeat CIA."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0040"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R22-MBA-PASS",
+    "reason": "cia_percentage=40 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0041"
+      },
+      "course_record": {
+        "cia_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R22-MBA-PASS",
+    "reason": "cia_percentage=41 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "MBA",
+        "student_id": "T0042"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R22-MBA-PASS",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R22-MBA-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0043"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R22-MBA-PASS",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R22-MBA-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0044"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R22-MBA-PASS",
+    "reason": "Required field 'course_record.cia_percentage' is absent from the record, so R22-MBA-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MCA",
+        "student_id": "T0045"
+      },
+      "course_record": {
+        "cia_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=39 fails the condition >= 40 (MCA)."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MCA",
+        "student_id": "T0046"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=40 meets the condition >= 40 (MCA)."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MCA",
+        "student_id": "T0047"
+      },
+      "course_record": {
+        "cia_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=41 meets the condition >= 40 (MCA)."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "MCA",
+        "student_id": "T0048"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0049"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MCA",
+        "student_id": "T0050"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'course_record.cia_percentage' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(CS)",
+        "student_id": "T0051"
+      },
+      "course_record": {
+        "cia_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=39 fails the condition >= 40 (MSc(CS))."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(CS)",
+        "student_id": "T0052"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=40 meets the condition >= 40 (MSc(CS))."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(CS)",
+        "student_id": "T0053"
+      },
+      "course_record": {
+        "cia_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=41 meets the condition >= 40 (MSc(CS))."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "MSc(CS)",
+        "student_id": "T0054"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0055"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(CS)",
+        "student_id": "T0056"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'course_record.cia_percentage' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(DS)",
+        "student_id": "T0057"
+      },
+      "course_record": {
+        "cia_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=39 fails the condition >= 40 (MSc(DS))."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(DS)",
+        "student_id": "T0058"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=40 meets the condition >= 40 (MSc(DS))."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(DS)",
+        "student_id": "T0059"
+      },
+      "course_record": {
+        "cia_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "cia_percentage=41 meets the condition >= 40 (MSc(DS))."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "MSc(DS)",
+        "student_id": "T0060"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0061"
+      },
+      "course_record": {
+        "cia_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MSc(DS)",
+        "student_id": "T0062"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R23-MCA-GROUP-PASS",
+    "reason": "Required field 'course_record.cia_percentage' is absent from the record, so R23-MCA-GROUP-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0063"
+      },
+      "course_record": {
+        "cia_percentage": 39,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "cia_percentage=39 fails the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0064"
+      },
+      "course_record": {
+        "cia_percentage": 40,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "cia_percentage=40 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0065"
+      },
+      "course_record": {
+        "cia_percentage": 41,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "cia_percentage=41 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0066"
+      },
+      "course_record": {
+        "cia_percentage": 60,
+        "ese_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "ese_percentage=39 fails the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0067"
+      },
+      "course_record": {
+        "cia_percentage": 60,
+        "ese_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "ese_percentage=40 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0068"
+      },
+      "course_record": {
+        "cia_percentage": 60,
+        "ese_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "ese_percentage=41 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "MA Economics",
+        "student_id": "T0069"
+      },
+      "course_record": {
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R24-INTERDISC-MASTERS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0070"
+      },
+      "course_record": {
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R24-INTERDISC-MASTERS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0071"
+      },
+      "course_record": {
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "Required field 'course_record.cia_percentage' is absent from the record, so R24-INTERDISC-MASTERS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MA Economics",
+        "student_id": "T0072"
+      },
+      "course_record": {
+        "cia_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R24-INTERDISC-MASTERS",
+    "reason": "Required field 'course_record.ese_percentage' is absent from the record, so R24-INTERDISC-MASTERS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0073"
+      },
+      "course_record": {
+        "practical_component_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R25-BTECH-PRACTICAL-40",
+    "reason": "practical_component_percentage=39 fails the condition >= 40. Course has both theory and practical; below minimum: not eligible for theory ESE until practical CIA repeated and passed."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0074"
+      },
+      "course_record": {
+        "practical_component_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R25-BTECH-PRACTICAL-40",
+    "reason": "practical_component_percentage=40 meets the condition >= 40. Course has both theory and practical; below minimum: not eligible for theory ESE until practical CIA repeated and passed."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0075"
+      },
+      "course_record": {
+        "practical_component_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R25-BTECH-PRACTICAL-40",
+    "reason": "practical_component_percentage=41 meets the condition >= 40. Course has both theory and practical; below minimum: not eligible for theory ESE until practical CIA repeated and passed."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "BTech",
+        "student_id": "T0076"
+      },
+      "course_record": {
+        "practical_component_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R25-BTECH-PRACTICAL-40",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R25-BTECH-PRACTICAL-40 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0077"
+      },
+      "course_record": {
+        "practical_component_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R25-BTECH-PRACTICAL-40",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R25-BTECH-PRACTICAL-40 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0078"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R25-BTECH-PRACTICAL-40",
+    "reason": "Required field 'course_record.practical_component_percentage' is absent from the record, so R25-BTECH-PRACTICAL-40 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0079"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 39,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "course_aggregate_percentage (ESE+CIA)=39 fails the condition >= 40. Assumes theory-only or practical-only course; course type is not in the schema."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0080"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 40,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "course_aggregate_percentage (ESE+CIA)=40 meets the condition >= 40. Assumes theory-only or practical-only course; course type is not in the schema."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0081"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 41,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "course_aggregate_percentage (ESE+CIA)=41 meets the condition >= 40. Assumes theory-only or practical-only course; course type is not in the schema."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0082"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "ese_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "ese_percentage=39 fails the condition >= 40 (separately). Assumes theory-only or practical-only course."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0083"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "ese_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "ese_percentage=40 meets the condition >= 40 (separately). Assumes theory-only or practical-only course."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0084"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "ese_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "ese_percentage=41 meets the condition >= 40 (separately). Assumes theory-only or practical-only course."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "BTech",
+        "student_id": "T0085"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R26-BTECH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0086"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R26-BTECH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0087"
+      },
+      "course_record": {
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "Required field 'course_record.course_aggregate_percentage' is absent from the record, so R26-BTECH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "BTech",
+        "student_id": "T0088"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R26-BTECH-PASS",
+    "reason": "Required field 'course_record.ese_percentage' is absent from the record, so R26-BTECH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0089"
+      },
+      "course_record": {
+        "cia_percentage": 49
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R27-ARCH-CIA-50",
+    "reason": "cia_percentage=49 fails the condition >= 50. Below minimum: not eligible for ESE/viva voce until CIA repeated and passed."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0090"
+      },
+      "course_record": {
+        "cia_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R27-ARCH-CIA-50",
+    "reason": "cia_percentage=50 meets the condition >= 50."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0091"
+      },
+      "course_record": {
+        "cia_percentage": 51
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R27-ARCH-CIA-50",
+    "reason": "cia_percentage=51 meets the condition >= 50."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0092"
+      },
+      "course_record": {
+        "cia_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R27-ARCH-CIA-50",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R27-ARCH-CIA-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0093"
+      },
+      "course_record": {
+        "cia_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R27-ARCH-CIA-50",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R27-ARCH-CIA-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0094"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R27-ARCH-CIA-50",
+    "reason": "Required field 'course_record.cia_percentage' is absent from the record, so R27-ARCH-CIA-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0095"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 44,
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "course_aggregate_percentage=44 fails the condition >= 45."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0096"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 45,
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "course_aggregate_percentage=45 meets the condition >= 45."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0097"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 46,
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "course_aggregate_percentage=46 meets the condition >= 45."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0098"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 49,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "cia_percentage=49 fails the condition >= 50."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0099"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 50,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "cia_percentage=50 meets the condition >= 50."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0100"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 51,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "cia_percentage=51 meets the condition >= 50."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0101"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 60,
+        "ese_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "ese_percentage=39 fails the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0102"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 60,
+        "ese_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "ese_percentage=40 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0103"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 60,
+        "ese_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "ese_percentage=41 meets the condition >= 40."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0104"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R28-ARCH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0105"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R28-ARCH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0106"
+      },
+      "course_record": {
+        "cia_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "Required field 'course_record.course_aggregate_percentage' is absent from the record, so R28-ARCH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0107"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "ese_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "Required field 'course_record.cia_percentage' is absent from the record, so R28-ARCH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "programme_name": "Architecture",
+        "student_id": "T0108"
+      },
+      "course_record": {
+        "course_aggregate_percentage": 60,
+        "cia_percentage": 60
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R28-ARCH-PASS",
+    "reason": "Required field 'course_record.ese_percentage' is absent from the record, so R28-ARCH-PASS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0109"
+      },
+      "rule_fields": {
+        "previous_major_studio_passed": true
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R29-ARCH-STUDIO-SEQ",
+    "reason": "Previous Major Studio passed: may register for the next Major Studio."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0110"
+      },
+      "rule_fields": {
+        "previous_major_studio_passed": false
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R29-ARCH-STUDIO-SEQ",
+    "reason": "Previous Major Studio not passed: cannot register for the next."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "previous_major_studio_passed": true
+      },
+      "student": {
+        "student_id": "T0111"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R29-ARCH-STUDIO-SEQ",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R29-ARCH-STUDIO-SEQ cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0112"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R29-ARCH-STUDIO-SEQ",
+    "reason": "Required field 'rule_fields.previous_major_studio_passed' is absent from the record, so R29-ARCH-STUDIO-SEQ cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0113"
+      },
+      "rule_fields": {
+        "semester_9_internship_passed": true
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R30-ARCH-INTERNSHIP",
+    "reason": "Internship Semester 9 passed: may appear for the semester 10 design studio."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0114"
+      },
+      "rule_fields": {
+        "semester_9_internship_passed": false
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R30-ARCH-INTERNSHIP",
+    "reason": "Internship not passed: cannot appear for the semester 10 design studio."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "semester_9_internship_passed": true
+      },
+      "student": {
+        "student_id": "T0115"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R30-ARCH-INTERNSHIP",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R30-ARCH-INTERNSHIP cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Architecture",
+        "student_id": "T0116"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R30-ARCH-INTERNSHIP",
+    "reason": "Required field 'rule_fields.semester_9_internship_passed' is absent from the record, so R30-ARCH-INTERNSHIP cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0117"
+      },
+      "rule_fields": {
+        "programme_aggregate_percentage": 49
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R31-PG-PROGRAMME-50",
+    "reason": "programme_aggregate_percentage=49 fails the condition >= 50. Applies where individual courses are each at or above the course minimum."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0118"
+      },
+      "rule_fields": {
+        "programme_aggregate_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R31-PG-PROGRAMME-50",
+    "reason": "programme_aggregate_percentage=50 meets the condition >= 50. Applies where individual courses are each at or above the course minimum."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0119"
+      },
+      "rule_fields": {
+        "programme_aggregate_percentage": 51
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R31-PG-PROGRAMME-50",
+    "reason": "programme_aggregate_percentage=51 meets the condition >= 50. Applies where individual courses are each at or above the course minimum."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "programme_aggregate_percentage": 50
+      },
+      "student": {
+        "student_id": "T0120"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R31-PG-PROGRAMME-50",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R31-PG-PROGRAMME-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0121"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R31-PG-PROGRAMME-50",
+    "reason": "Required field 'rule_fields.programme_aggregate_percentage' is absent from the record, so R31-PG-PROGRAMME-50 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0122"
+      },
+      "semester_record": {
+        "semester_aggregate_percentage": 49
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R33-IMPROVEMENT",
+    "reason": "semester_aggregate_percentage=49 < 50: may improve one or more courses in supplementary."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0123"
+      },
+      "semester_record": {
+        "semester_aggregate_percentage": 50
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R33-IMPROVEMENT",
+    "reason": "semester_aggregate_percentage=50 is not < 50: improvement route not triggered."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0124"
+      },
+      "semester_record": {
+        "semester_aggregate_percentage": 51
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R33-IMPROVEMENT",
+    "reason": "semester_aggregate_percentage=51 is not < 50: improvement route not triggered."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "MBA",
+        "student_id": "T0125"
+      },
+      "semester_record": {
+        "semester_aggregate_percentage": 49
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R33-IMPROVEMENT",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R33-IMPROVEMENT cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0126"
+      },
+      "semester_record": {
+        "semester_aggregate_percentage": 49
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R33-IMPROVEMENT",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R33-IMPROVEMENT cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0127"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R33-IMPROVEMENT",
+    "reason": "Required field 'semester_record.semester_aggregate_percentage' is absent from the record, so R33-IMPROVEMENT cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0128"
+      },
+      "course_record": {
+        "ese_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R34-ESE-FAIL-REPEAT-ESE-ONLY",
+    "reason": "ese_percentage=39 < 40: repeat ESE only; internal scores remain valid."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0129"
+      },
+      "course_record": {
+        "ese_percentage": 40
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R34-ESE-FAIL-REPEAT-ESE-ONLY",
+    "reason": "ese_percentage=40 is not < 40: no ESE-only repeat required."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0130"
+      },
+      "course_record": {
+        "ese_percentage": 41
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R34-ESE-FAIL-REPEAT-ESE-ONLY",
+    "reason": "ese_percentage=41 is not < 40: no ESE-only repeat required."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "Psychology",
+        "student_id": "T0131"
+      },
+      "course_record": {
+        "ese_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R34-ESE-FAIL-REPEAT-ESE-ONLY",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R34-ESE-FAIL-REPEAT-ESE-ONLY cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0132"
+      },
+      "course_record": {
+        "ese_percentage": 39
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R34-ESE-FAIL-REPEAT-ESE-ONLY",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R34-ESE-FAIL-REPEAT-ESE-ONLY cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "Psychology",
+        "student_id": "T0133"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R34-ESE-FAIL-REPEAT-ESE-ONLY",
+    "reason": "Required field 'course_record.ese_percentage' is absent from the record, so R34-ESE-FAIL-REPEAT-ESE-ONLY cannot be evaluated."
+  },
+  {
+    "record": {
+      "course_record": {
+        "attempts_used_including_first_per_course": 2
+      },
+      "student": {
+        "student_id": "T0134"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R35-SUPP-MAX-3",
+    "reason": "attempts_used_including_first_per_course=2 meets the condition <= 3 (max chances). Operator is <=; whether 3 used means no chance remains is ambiguous."
+  },
+  {
+    "record": {
+      "course_record": {
+        "attempts_used_including_first_per_course": 3
+      },
+      "student": {
+        "student_id": "T0135"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R35-SUPP-MAX-3",
+    "reason": "attempts_used_including_first_per_course=3 meets the condition <= 3 (max chances). Operator is <=; whether 3 used means no chance remains is ambiguous."
+  },
+  {
+    "record": {
+      "course_record": {
+        "attempts_used_including_first_per_course": 4
+      },
+      "student": {
+        "student_id": "T0136"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R35-SUPP-MAX-3",
+    "reason": "attempts_used_including_first_per_course=4 fails the condition <= 3 (max chances). Operator is <=; whether 3 used means no chance remains is ambiguous."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0137"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R35-SUPP-MAX-3",
+    "reason": "Required field 'course_record.attempts_used_including_first_per_course' is absent from the record, so R35-SUPP-MAX-3 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2023,
+        "student_id": "T0138"
+      },
+      "rule_fields": {
+        "failed_ese_courses_count": 0
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R36-SUPP-2023-ELIG",
+    "reason": "No failed ESE courses: no supplementary needed/permitted (subsequent semester)."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2023,
+        "student_id": "T0139"
+      },
+      "rule_fields": {
+        "failed_ese_courses_count": 1
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R36-SUPP-2023-ELIG",
+    "reason": "One failed ESE course: may appear for supplementary (subsequent semester)."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2023,
+        "student_id": "T0140"
+      },
+      "rule_fields": {
+        "failed_ese_courses_count": 2
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R36-SUPP-2023-ELIG",
+    "reason": "Two failed ESE courses: may appear for supplementary (subsequent semester)."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "failed_ese_courses_count": 1
+      },
+      "student": {
+        "student_id": "T0141"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R36-SUPP-2023-ELIG",
+    "reason": "Required field 'student.batch_year' is absent from the record, so R36-SUPP-2023-ELIG cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2023,
+        "student_id": "T0142"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R36-SUPP-2023-ELIG",
+    "reason": "Required field 'rule_fields.failed_ese_courses_count' is absent from the record, so R36-SUPP-2023-ELIG cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2024,
+        "student_id": "T0143"
+      },
+      "rule_fields": {
+        "failed_ese_courses_count": 0
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R37-SUPP-2024-ELIG",
+    "reason": "No failed ESE courses: no supplementary needed/permitted (immediate supplementary at the beginning of the subsequent semester)."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2024,
+        "student_id": "T0144"
+      },
+      "rule_fields": {
+        "failed_ese_courses_count": 1
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R37-SUPP-2024-ELIG",
+    "reason": "One failed ESE course: may appear for supplementary (immediate supplementary at the beginning of the subsequent semester)."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2024,
+        "student_id": "T0145"
+      },
+      "rule_fields": {
+        "failed_ese_courses_count": 2
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R37-SUPP-2024-ELIG",
+    "reason": "Two failed ESE courses: may appear for supplementary (immediate supplementary at the beginning of the subsequent semester)."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "failed_ese_courses_count": 1
+      },
+      "student": {
+        "student_id": "T0146"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R37-SUPP-2024-ELIG",
+    "reason": "Required field 'student.batch_year' is absent from the record, so R37-SUPP-2024-ELIG cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "batch_year": 2024,
+        "student_id": "T0147"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R37-SUPP-2024-ELIG",
+    "reason": "Required field 'rule_fields.failed_ese_courses_count' is absent from the record, so R37-SUPP-2024-ELIG cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "years_since_enrollment": 6,
+        "student_id": "T0148"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R38-MAX-DURATION-7Y",
+    "reason": "years_since_enrollment=6 meets the condition <= 7. NEP batch applicability cannot be determined from the record."
+  },
+  {
+    "record": {
+      "student": {
+        "years_since_enrollment": 7,
+        "student_id": "T0149"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R38-MAX-DURATION-7Y",
+    "reason": "years_since_enrollment=7 meets the condition <= 7. NEP batch applicability cannot be determined from the record."
+  },
+  {
+    "record": {
+      "student": {
+        "years_since_enrollment": 8,
+        "student_id": "T0150"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R38-MAX-DURATION-7Y",
+    "reason": "years_since_enrollment=8 fails the condition <= 7. NEP batch applicability cannot be determined from the record."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0151"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R38-MAX-DURATION-7Y",
+    "reason": "Required field 'student.years_since_enrollment' is absent from the record, so R38-MAX-DURATION-7Y cannot be evaluated."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "application_submitted_before_deadline": true
+      },
+      "student": {
+        "student_id": "T0152"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R39-SUPP-APPLICATION",
+    "reason": "Applied through ERP within notified last date."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "application_submitted_before_deadline": false
+      },
+      "student": {
+        "student_id": "T0153"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R39-SUPP-APPLICATION",
+    "reason": "Not applied within notified last date."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0154"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R39-SUPP-APPLICATION",
+    "reason": "Required field 'rule_fields.application_submitted_before_deadline' is absent from the record, so R39-SUPP-APPLICATION cannot be evaluated."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "in_final_semester_with_penultimate_backlog": true
+      },
+      "student": {
+        "student_id": "T0155"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R40-SUPP-FINAL-PENULTIMATE",
+    "reason": "Final semester with penultimate-semester backlog: may take special supplementary at start of last semester."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "in_final_semester_with_penultimate_backlog": false
+      },
+      "student": {
+        "student_id": "T0156"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R40-SUPP-FINAL-PENULTIMATE",
+    "reason": "Condition not met: special supplementary under R40 not available."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0157"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R40-SUPP-FINAL-PENULTIMATE",
+    "reason": "Required field 'rule_fields.in_final_semester_with_penultimate_backlog' is absent from the record, so R40-SUPP-FINAL-PENULTIMATE cannot be evaluated."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "final_year_odd_semester_backlog": true
+      },
+      "student": {
+        "student_id": "T0158"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R41-SUPP-FINAL-ODD",
+    "reason": "Final-year odd-semester backlog: another chance in April-May supplementary."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "final_year_odd_semester_backlog": false
+      },
+      "student": {
+        "student_id": "T0159"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R41-SUPP-FINAL-ODD",
+    "reason": "No final-year odd-semester backlog: R41 chance not applicable."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0160"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R41-SUPP-FINAL-ODD",
+    "reason": "Required field 'rule_fields.final_year_odd_semester_backlog' is absent from the record, so R41-SUPP-FINAL-ODD cannot be evaluated."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "failed_final_semester_courses": true
+      },
+      "student": {
+        "student_id": "T0161"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R42-SUPP-FINAL-FAIL",
+    "reason": "Failed final semester courses: may repeat in special supplementary after results."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "failed_final_semester_courses": false
+      },
+      "student": {
+        "student_id": "T0162"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R42-SUPP-FINAL-FAIL",
+    "reason": "No failed final semester courses: R42 not applicable."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0163"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R42-SUPP-FINAL-FAIL",
+    "reason": "Required field 'rule_fields.failed_final_semester_courses' is absent from the record, so R42-SUPP-FINAL-FAIL cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0164"
+      },
+      "rule_fields": {
+        "failed_trimester_number": 3
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R43-MBA-SUPP",
+    "reason": "failed_trimester_number=3 meets the condition <= 4."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0165"
+      },
+      "rule_fields": {
+        "failed_trimester_number": 4
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R43-MBA-SUPP",
+    "reason": "failed_trimester_number=4 meets the condition <= 4."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0166"
+      },
+      "rule_fields": {
+        "failed_trimester_number": 5
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R43-MBA-SUPP",
+    "reason": "failed_trimester_number=5 fails the condition <= 4. Above 4: handled by special supplementary rules in R43, not ordinary supplementary."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_name": "MBA",
+        "student_id": "T0167"
+      },
+      "rule_fields": {
+        "failed_trimester_number": 4
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R43-MBA-SUPP",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R43-MBA-SUPP cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "student_id": "T0168"
+      },
+      "rule_fields": {
+        "failed_trimester_number": 4
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R43-MBA-SUPP",
+    "reason": "Required field 'student.programme_name' is absent from the record, so R43-MBA-SUPP cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "PG",
+        "programme_name": "MBA",
+        "student_id": "T0169"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R43-MBA-SUPP",
+    "reason": "Required field 'rule_fields.failed_trimester_number' is absent from the record, so R43-MBA-SUPP cannot be evaluated."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "courses_in_cia_repeat": 1
+      },
+      "student": {
+        "student_id": "T0170"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R45-CIA-REPEAT-LIMITS",
+    "reason": "courses_in_cia_repeat=1 meets the condition <= 2."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "courses_in_cia_repeat": 2
+      },
+      "student": {
+        "student_id": "T0171"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R45-CIA-REPEAT-LIMITS",
+    "reason": "courses_in_cia_repeat=2 meets the condition <= 2."
+  },
+  {
+    "record": {
+      "rule_fields": {
+        "courses_in_cia_repeat": 3
+      },
+      "student": {
+        "student_id": "T0172"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R45-CIA-REPEAT-LIMITS",
+    "reason": "courses_in_cia_repeat=3 fails the condition <= 2."
+  },
+  {
+    "record": {
+      "student": {
+        "student_id": "T0173"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R45-CIA-REPEAT-LIMITS",
+    "reason": "Required field 'rule_fields.courses_in_cia_repeat' is absent from the record, so R45-CIA-REPEAT-LIMITS cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0174"
+      },
+      "semester_record": {
+        "year1_backlog_count": 0
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R50-YEAR1-TO-YEAR3",
+    "reason": "year1_backlog_count=0: no first-year backlog; promotion to third year not blocked."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0175"
+      },
+      "semester_record": {
+        "year1_backlog_count": 1
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R50-YEAR1-TO-YEAR3",
+    "reason": "year1_backlog_count=1: not promoted to third year."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0176"
+      },
+      "semester_record": {
+        "year1_backlog_count": 2
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R50-YEAR1-TO-YEAR3",
+    "reason": "year1_backlog_count=2: not promoted to third year."
+  },
+  {
+    "record": {
+      "semester_record": {
+        "year1_backlog_count": 0
+      },
+      "student": {
+        "student_id": "T0177"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R50-YEAR1-TO-YEAR3",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R50-YEAR1-TO-YEAR3 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0178"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R50-YEAR1-TO-YEAR3",
+    "reason": "Required field 'semester_record.year1_backlog_count' is absent from the record, so R50-YEAR1-TO-YEAR3 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0179"
+      },
+      "semester_record": {
+        "year1_and_year2_backlog_count": 0
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "ELIGIBLE",
+    "expected_clause": "R51-YEAR2-TO-YEAR4",
+    "reason": "year1_and_year2_backlog_count=0: promotion to fourth year not blocked."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0180"
+      },
+      "semester_record": {
+        "year1_and_year2_backlog_count": 1
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R51-YEAR2-TO-YEAR4",
+    "reason": "year1_and_year2_backlog_count=1: not promoted to fourth year."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0181"
+      },
+      "semester_record": {
+        "year1_and_year2_backlog_count": 2
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "NOT_ELIGIBLE",
+    "expected_clause": "R51-YEAR2-TO-YEAR4",
+    "reason": "year1_and_year2_backlog_count=2: not promoted to fourth year."
+  },
+  {
+    "record": {
+      "semester_record": {
+        "year1_and_year2_backlog_count": 0
+      },
+      "student": {
+        "student_id": "T0182"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R51-YEAR2-TO-YEAR4",
+    "reason": "Required field 'student.programme_level' is absent from the record, so R51-YEAR2-TO-YEAR4 cannot be evaluated."
+  },
+  {
+    "record": {
+      "student": {
+        "programme_level": "UG",
+        "student_id": "T0183"
+      }
+    },
+    "semester": "SEM-TEST",
+    "expected_verdict": "INSUFFICIENT_RECORD",
+    "expected_clause": "R51-YEAR2-TO-YEAR4",
+    "reason": "Required field 'semester_record.year1_and_year2_backlog_count' is absent from the record, so R51-YEAR2-TO-YEAR4 cannot be evaluated."
+  }
+]

@@ -1,0 +1,6 @@
+# Local runtime + tests. Training dependencies (unsloth, trl, peft, transformers, datasets) are installed INSIDE the Colab notebook.
+# Versions are pinned in requirements.lock at release (Phase 09).
+pyyaml
+pytest
+llama-cpp-python
+gradio

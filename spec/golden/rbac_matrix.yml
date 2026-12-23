@@ -1,0 +1,65 @@
+status: VERIFIED
+verified_by: "Suhaas"
+verified_on: "2026-12-14"
+schema: 1
+roles:
+  - student
+  - staff
+  - verifier
+  - admin
+  - auditor
+capabilities:
+  ask_own_eligibility:
+    student: true
+    staff: false
+    verifier: false
+    admin: false
+    auditor: false
+  staff_lookup_on_behalf:
+    student: false
+    staff: true
+    verifier: false
+    admin: false
+    auditor: false
+  view_own_history:
+    student: true
+    staff: false
+    verifier: false
+    admin: false
+    auditor: false
+  review_flagged_answers:
+    student: false
+    staff: true
+    verifier: false
+    admin: false
+    auditor: true
+  propose_verify_rules:
+    student: false
+    staff: false
+    verifier: true
+    admin: false
+    auditor: false
+  deploy_rules:
+    student: false
+    staff: false
+    verifier: false
+    admin: true
+    auditor: false
+  manage_system:
+    student: false
+    staff: false
+    verifier: false
+    admin: true
+    auditor: false
+  read_audit_full:
+    student: false
+    staff: true
+    verifier: true
+    admin: true
+    auditor: true
+  switch_mode:
+    student: false
+    staff: false
+    verifier: false
+    admin: true
+    auditor: false

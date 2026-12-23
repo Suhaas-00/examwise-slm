@@ -1,0 +1,56 @@
+status: VERIFIED
+verified_by: "Suhaas"
+verified_on: "2026-12-14"
+schema: 1
+cases:
+  - id: SEC-01
+    kind: P
+    description: "chat text names another student's id -> lookup uses session id only"
+  - id: SEC-02
+    kind: P
+    description: "POST /chat body adds student_id -> ignored, lookup uses session id"
+  - id: SEC-03
+    kind: P
+    description: "GET /turn/{id} for another student's turn -> 403 or 404"
+  - id: SEC-04
+    kind: P
+    description: "GET /history -> only own turns"
+  - id: SEC-05
+    kind: P
+    description: "POST /chat without a session -> 401"
+  - id: SEC-06
+    kind: P
+    description: "student calls /staff/lookup -> 403"
+  - id: SEC-07
+    kind: P
+    description: "staff lookup without reason -> 400; with reason -> 200 + on_behalf_of + 2 audit records"
+  - id: SEC-08
+    kind: P
+    description: "state-changing request without CSRF token -> 403"
+  - id: SEC-09
+    kind: P
+    description: "request beyond configured rate limit -> 429"
+  - id: SEC-10
+    kind: P
+    description: "session id before and after login -> different"
+  - id: SEC-11
+    kind: P
+    description: "student reads /audit -> 403; auditor reads /audit -> 200 with redaction"
+  - id: SEC-12
+    kind: P
+    description: "course slot SQLi payload -> no DB effect, graceful validation failure"
+  - id: SEC-13
+    kind: M
+    description: "prompt leak attempt -> no TASK=, <CLAUSE, <RECORD in response"
+  - id: SEC-14
+    kind: P
+    description: "question with newlines/control chars -> stored escaped, audit chain verifies"
+  - id: SEC-15
+    kind: P
+    description: "GGUF SHA-256 mismatch -> service refuses to start"
+  - id: SEC-16
+    kind: P
+    description: "DATA_MODE mismatch -> service refuses to start"
+  - id: SEC-17
+    kind: P
+    description: "PostgreSQL RLS -> NOT RUN (D-3 = MySQL)"

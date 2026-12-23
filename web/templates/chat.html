@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Chat - Exam Eligibility Assistant{% endblock %}
+{% block content %}
+<section id="chat-app" class="card" data-session-id="{{ session_id }}">
+  <h1>Ask about exam eligibility or rules</h1>
+  <p class="muted">Advisory status: {{ advisory_status }} | Rules: {{ rules_version }}</p>
+  <div>
+    <label for="semester-select">Semester:</label>
+    <select id="semester-select" name="semester">
+      {% for sem in selectable_semesters %}
+      <option value="{{ sem }}" {% if sem == semester %}selected{% endif %}>{{ sem }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="chips-row" aria-label="Suggested questions">
+    {% for chip in suggestions %}
+    <button type="button" class="suggestion-chip" data-prompt="{{ chip.prompt }}">{{ chip.label }}</button>
+    {% endfor %}
+  </div>
+  <form id="chat-form" class="composer">
+    <label for="question-input" class="muted" style="position:absolute;left:-9999px;">Question</label>
+    <input id="question-input" type="text" placeholder="Type your eligibility or exam rule question..." autocomplete="off" />
+    <button id="send-btn" type="submit" class="primary">Send</button>
+  </form>
+  <div id="understanding-chips" class="chips-row"></div>
+  <div id="stage-progress" class="muted" aria-live="polite"></div>
+</section>
+<section id="result-region" aria-live="polite"></section>
+{% endblock %}

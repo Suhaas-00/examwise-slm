@@ -1,0 +1,55 @@
+{
+  "backend": "gguf",
+  "offline_enforced": true,
+  "results": [
+    {
+      "id": "XX-01",
+      "q": "Can I write the MSE for CS301? I am S9001, 2025-ODD",
+      "got": "verdict",
+      "verdict": "ELIGIBLE",
+      "text": "Eligible to write the MSE. Checked: R01-MSE-ATT-75, R06-MSE-HALLTICKET, R07-EXAM-DRESS.",
+      "ok": true
+    },
+    {
+      "id": "XX-02",
+      "q": "S9002 am i eligible for mid sem exam CS301 2025-ODD",
+      "got": "verdict",
+      "verdict": "NOT_ELIGIBLE",
+      "text": "Not eligible to write the MSE. R01-MSE-ATT-75: requirement not met. course_attendance_percentage_last_working_day 70 is below the required 75.",
+      "ok": true
+    },
+    {
+      "id": "XX-03",
+      "q": "end sem exam eligibility S9003 PS110 2025-ODD",
+      "got": "verdict",
+      "verdict": "NOT_ELIGIBLE",
+      "text": "Not eligible to write the ESE. R20-PSY-CIA-50: requirement not met. a value of cia_percentage_each_component is below the required 50.",
+      "ok": true
+    },
+    {
+      "id": "XX-07",
+      "q": "end sem exam eligibility S9007 MB204 2025-ODD",
+      "got": "verdict",
+      "verdict": "INSUFFICIENT_RECORD",
+      "text": "Cannot decide. R07-EXAM-DRESS: cannot decide, missing dress_code_compliance. R08-ESE-ATT-OVERALL-85: cannot decide, missing overall_attendance_percentage_last_working_day. R09-ESE-ATT-PER-COURSE-75: cannot decide, missing course_attendance_percentage_last_working_day. R11-ESE-NO-DUES: cannot decide, missing: dues.fees, dues.library, dues.hostel, dues.fines, dues.exam_fees, dues.transport, dues.lab. R12-ESE-HALLTICKET: cannot decide, missing ese_hall_ticket_cleared_by_exam_office.",
+      "ok": true
+    },
+    {
+      "id": "XX-12",
+      "q": "Can I write my exam? S9001 2025-ODD",
+      "got": "reply",
+      "verdict": null,
+      "text": "Please tell me which exam or rule you mean, for example the mid semester exam (MSE) or the end semester exam (ESE).",
+      "ok": true
+    },
+    {
+      "id": "XX-14",
+      "q": "What is the attendance shortage fine for the ESE?",
+      "got": "policy",
+      "verdict": null,
+      "text": "R10-ESE-ATT-SHORTAGE-FINE: An ESE attendance shortage (overall below 85%, or any course below 75%) can be cleared by one total fine of 10000 (not per course), charged once per semester, provided overall attendance is at least 75%. The fine must be paid before the last academic working day. It is not refundable. It applies to every programme and to regular, final-year and supplementary exams. Non-medical overall attendance below 75%: the student is not eligible to write the exam and it is recorded as a backlog (this does not apply to the per-course case). Medical grounds: a medical shortage (overall or per course) is not condoned. The student must submit a medical certificate to the exam office within 10 days of arrival (the first day back at college after the medical leave). Only certificates from hospitals are accepted, and the exam office validates that the certificate is from a hospital. There is no leave-length criterion. A validly submitted medical case is treated as failed, takes the ESE as a supplementary in the upcoming schedule, and counts as a chance (R35). This also holds when overall attendance is below 75%. Late certificate (after 10 days): it is not considered as medical leave and the exam is a backlog that counts as a chance. The student can still pay the 10000 fine if overall attendance is at least 75%, and if the student then writes the exam, that attempt also counts as a chance. Exception or discretion: Fine 10000 total, once per semester, paid before the last academic working day, non-refundable. Valid medical: hospital certificate within 10 days of first day back, supplementary, counts as a chance. Late certificate: backlog counts as a chance, fine payable if overall is at least 75%.",
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

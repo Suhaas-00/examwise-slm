@@ -1,0 +1,14 @@
+{
+  "status": "DRAFT",
+  "note": "D-7 author new cases: staff-authored replacement test cases for the 8 low-coverage clauses. Never added to training. Requires GOLDEN VERIFIED by <name> on <date>.",
+  "cases": [
+    {"id": "LC-01", "clause": "R05-MSE-DEPUTATION", "found": true, "record": {"course_record": {"deputation_with_prior_information": true}}, "expected_verdict": "REFER_TO_AUTHORITY"},
+    {"id": "LC-02", "clause": "R06-MSE-HALLTICKET", "found": true, "record": {"course_record": {"mse_hall_ticket_held": false}}, "expected_verdict": "NOT_ELIGIBLE"},
+    {"id": "LC-03", "clause": "R07-EXAM-DRESS", "found": true, "record": {"semester_record": {"dress_code_compliance": false}}, "expected_verdict": "NOT_ELIGIBLE"},
+    {"id": "LC-04", "clause": "R12-ESE-HALLTICKET", "found": true, "record": {"semester_record": {"ese_hall_ticket_cleared_by_exam_office": false}}, "expected_verdict": "NOT_ELIGIBLE"},
+    {"id": "LC-05", "clause": "R39-SUPP-APPLICATION", "found": true, "record": {"rule_fields": {"application_submitted_before_deadline": false}}, "expected_verdict": "NOT_ELIGIBLE"},
+    {"id": "LC-06", "clause": "R40-SUPP-FINAL-PENULTIMATE", "found": true, "record": {"rule_fields": {"in_final_semester_with_penultimate_backlog": true}}, "expected_verdict": "ELIGIBLE"},
+    {"id": "LC-07", "clause": "R41-SUPP-FINAL-ODD", "found": true, "record": {"rule_fields": {"final_year_odd_semester_backlog": true}}, "expected_verdict": "ELIGIBLE"},
+    {"id": "LC-08", "clause": "R42-SUPP-FINAL-FAIL", "found": true, "record": {"rule_fields": {"failed_final_semester_courses": true}}, "expected_verdict": "ELIGIBLE"}
+  ]
+}

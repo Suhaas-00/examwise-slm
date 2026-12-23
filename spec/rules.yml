@@ -1,0 +1,422 @@
+[
+  {
+    "clause_id": "R01-MSE-ATT-75",
+    "condition": "Minimum attendance in each course to write the Mid Semester Examination (MSE / CIA 2) of that course. [HUMAN] Applies to all courses, years and programmes, including masters and law. No fine route exists for MSE shortage.",
+    "field": "course_attendance_percentage",
+    "operator": ">=",
+    "threshold": 75,
+    "applies_to": "All programmes, from AY 2023-24",
+    "exception_or_discretion": "A student who falls short may apply for a repeat MSE with the prescribed fee (R02). No fine applies to MSE shortage [HUMAN].",
+    "exact_quote": "From the academic year 2023-24, a minimum of 75% attendance in each course is an eligibility requirement to write the Mid Semester Examinations of that course."
+  },
+  {
+    "clause_id": "R02-MSE-REPEAT-FEE",
+    "condition": "A student below the MSE attendance minimum may apply for a repeat MSE in that course. [HUMAN] Fee is 500 for UG and 1000 for PG, charged per course per attempt, and charged again on every further attempt. Application may be online or in person.",
+    "field": "repeat_mse_fee_paid_per_course_per_attempt",
+    "operator": "==",
+    "threshold": "UG: 500; PG: 1000 (per course, per attempt)",
+    "applies_to": "Students below minimum MSE attendance in a course",
+    "exception_or_discretion": "None.",
+    "exact_quote": "In case a student fails to meet the minimum attendance requirement in a course/s, he/she can apply for a repeat Mid Semester Examination in that course/s with the prescribed fee."
+  },
+  {
+    "clause_id": "R04-MSE-REPEAT-LIMIT",
+    "condition": "Maximum number of repeat MSE chances during the course of study. [HUMAN] The source's duration table is overridden: UG programmes have a standard limit of 3 repeat chances. PG programmes use the MBA limit of 1 repeat chance.",
+    "field": "repeat_mse_attempts_used",
+    "operator": "<=",
+    "threshold": "UG: 3; PG: 1",
+    "applies_to": "Students repeating the MSE",
+    "exception_or_discretion": "Deputation exemption (R05).",
+    "exact_quote": "During the course of study, students from programmes of four or five-year duration can repeat MSE three times, for programmes with three-year duration, the number of repeat chances is two and for programmes with two years duration the number of repeat chances is only one."
+  },
+  {
+    "clause_id": "R05-MSE-DEPUTATION",
+    "condition": "Absence from the MSE on university-sponsored/permitted deputation, with prior information to the Office of Examinations, is exempt from the weightage reduction, the asterisk notation and the limit on repeat chances. [HUMAN] The repeat MSE fee (R02) is still charged per course per attempt.",
+    "field": "deputation_with_prior_information",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "Students absent from the MSE on university-sponsored/permitted programmes",
+    "exception_or_discretion": "Decided by the Controller of Examinations (COE). Fee still applies (human).",
+    "exact_quote": "Students absenting for the MSE due to deputation on university-sponsored/permitted programmes, with prior information to the Office of Examinations, are exempted from the reduction in the weightage of marks, asterisk (*) notation in the marks card and also in the restriction regarding the number of chances to apply as decided by the Controller of Examinations (COE)."
+  },
+  {
+    "clause_id": "R06-MSE-HALLTICKET",
+    "condition": "Hall Ticket with timetable and room allotment is compulsory for the regular and repeat MSE.",
+    "field": "mse_hall_ticket_held",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "All students taking the regular or repeat MSE",
+    "exception_or_discretion": "NOT_STATED",
+    "exact_quote": "The Hall Ticket with the timetable and room allotment is compulsory for taking both the regular and repeat MSE and can be downloaded from the student Knowledge Pro (KP) ERP account."
+  },
+  {
+    "clause_id": "R07-EXAM-DRESS",
+    "condition": "University dress code must be followed on examination days.",
+    "field": "dress_code_compliance",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "All students on examination days",
+    "exception_or_discretion": "NOT_STATED",
+    "exact_quote": "Dress code of the University shall be followed during the examination days."
+  },
+  {
+    "clause_id": "R08-ESE-ATT-OVERALL-85",
+    "condition": "[HUMAN] Overall (aggregate) attendance must be at least 85% for ESE/ETE admission, measured up to the last academic working date of the semester. Applies to all programmes, including practical-only BTech courses where attendance carries 0 marks.",
+    "field": "overall_attendance_percentage_last_working_day",
+    "operator": ">=",
+    "threshold": 85,
+    "applies_to": "All programmes",
+    "exception_or_discretion": "Shortage route per R10.",
+    "exact_quote": "A student must have at least 85% of the attendance in aggregate at the end of the semester."
+  },
+  {
+    "clause_id": "R09-ESE-ATT-PER-COURSE-75",
+    "condition": "[HUMAN] Attendance of at least 75% in each course is also required for ESE admission, in addition to the 85% overall rule, measured up to the last academic working date. A per-course shortage can be cleared by the 10000 fine (R10), including when overall attendance is 85% or more. There is no lowest per-course percentage below which the fine cannot clear it.",
+    "field": "course_attendance_percentage_last_working_day",
+    "operator": ">=",
+    "threshold": 75,
+    "applies_to": "All programmes",
+    "exception_or_discretion": "Fine route per R10. No per-course lower bound (human).",
+    "exact_quote": "NOT_STATED"
+  },
+  {
+    "clause_id": "R10-ESE-ATT-SHORTAGE-FINE",
+    "condition": "[HUMAN] An ESE attendance shortage (overall below 85%, or any course below 75%) can be cleared by one total fine of 10000 (not per course), charged once per semester, provided overall attendance is at least 75%. The fine must be paid before the last academic working day. It is not refundable. It applies to every programme and to regular, final-year and supplementary exams. Non-medical overall attendance below 75%: the student is not eligible to write the exam and it is recorded as a backlog (this does not apply to the per-course case). Medical grounds: a medical shortage (overall or per course) is not condoned. The student must submit a medical certificate to the exam office within 10 days of arrival (the first day back at college after the medical leave). Only certificates from hospitals are accepted, and the exam office validates that the certificate is from a hospital. There is no leave-length criterion. A validly submitted medical case is treated as failed, takes the ESE as a supplementary in the upcoming schedule, and counts as a chance (R35). This also holds when overall attendance is below 75%. Late certificate (after 10 days): it is not considered as medical leave and the exam is a backlog that counts as a chance. The student can still pay the 10000 fine if overall attendance is at least 75%, and if the student then writes the exam, that attempt also counts as a chance.",
+    "field": "overall_attendance_percentage_last_working_day",
+    "operator": ">=",
+    "threshold": 75,
+    "applies_to": "All programmes; regular, final-year and supplementary ESE",
+    "exception_or_discretion": "Fine 10000 total, once per semester, paid before the last academic working day, non-refundable. Valid medical: hospital certificate within 10 days of first day back, supplementary, counts as a chance. Late certificate: backlog counts as a chance, fine payable if overall is at least 75%.",
+    "exact_quote": "NOT_STATED"
+  },
+  {
+    "clause_id": "R11-ESE-NO-DUES",
+    "condition": "[HUMAN] All dues must be fully paid for ESE admission, with no partial payment. Dues are: fees, library, hostel, fines (including the R10 attendance fine), exam fees, transport and lab. No other dues categories exist.",
+    "field": "outstanding_dues_cleared",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "All programmes",
+    "exception_or_discretion": "None.",
+    "exact_quote": "NOT_STATED"
+  },
+  {
+    "clause_id": "R12-ESE-HALLTICKET",
+    "condition": "[HUMAN] The ESE hall ticket is compulsory and is cleared by the exam office. It is cleared only after the attendance (R08, R09, R10) and dues (R11) conditions are met. It applies to all forms of exams, including supplementary.",
+    "field": "ese_hall_ticket_cleared",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "All programmes; regular and supplementary exams",
+    "exception_or_discretion": "None.",
+    "exact_quote": "NOT_STATED"
+  },
+  {
+    "clause_id": "R17-SUPP-ATT",
+    "condition": "[HUMAN] The attendance rules (R08, R09, R10) apply to every supplementary and special supplementary examination.",
+    "field": "attendance_rules_met",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "All supplementary and special supplementary examinations",
+    "exception_or_discretion": "None.",
+    "exact_quote": "NOT_STATED"
+  },
+  {
+    "clause_id": "R19-70-30-CIA-40",
+    "condition": "70% CIA / 30% ESE programmes: CIA aggregate (excluding attendance) of at least 40%, ESE of at least 40% and 50% aggregate in each semester. A student failing 40% in CIA repeats the CIA in the immediate successive semester/trimester. [HUMAN, confirmed] Failing the 40% CIA is a fail. Second-language courses follow 50/50.",
+    "field": "cia_aggregate_percentage_excluding_attendance",
+    "operator": ">=",
+    "threshold": 40,
+    "applies_to": "Programmes listed in the 70/30 section of the source (pp. 10-11)",
+    "exception_or_discretion": "Improvement option (R33).",
+    "exact_quote": "A student who fails to get a minimum of 40% in CIA, shall repeat the CIA in the immediate successive semester/trimester."
+  },
+  {
+    "clause_id": "R20-PSY-CIA-50",
+    "condition": "Psychology PG: minimum CIA pass mark of 50% and a pass in each CIA is mandatory to be eligible for the ESE. A failing student repeats that CIA (one chance per CIA) before moving to the next CIA. ESE admission also needs a pass in the CIAs and 85% aggregate attendance. [HUMAN] This rule and R21 both stand.",
+    "field": "cia_percentage_each_component",
+    "operator": ">=",
+    "threshold": 50,
+    "applies_to": "PG programmes offered by the Department of Psychology",
+    "exception_or_discretion": "Repeat CIA via Office of Examinations with HoD and Dean approval.",
+    "exact_quote": "Minimum pass mark for the CIA of a course is 50% and a pass in each of the CIA is mandatory to be eligible to write the End semester examinations."
+  },
+  {
+    "clause_id": "R21-PSY-PASS-BATCH",
+    "condition": "[HUMAN] Psychology PG: the 40% ESE minimum and 40% overall (CIA+ESE) rule applies only from the 2023 batch. Previous batches follow 50% overall. The '2024-25 batch' date applies only to grading. A student failing due to the ESE minimum repeats the ESE with internal scores valid. Semester aggregate is 50%.",
+    "field": "course_overall_percentage",
+    "operator": ">=",
+    "threshold": "40 (2023 batch onwards); 50 (previous batches)",
+    "applies_to": "PG Psychology, by batch",
+    "exception_or_discretion": "None.",
+    "exact_quote": "Note: The above rule is applicable only from 2023 batch and previous batches follow the minimum overall grade of 50% for each course (CIA+ESE)"
+  },
+  {
+    "clause_id": "R22-MBA-PASS",
+    "condition": "MBA: CIA aggregate of at least 40%, ETE of at least 40% and 50% aggregate in each trimester. A student failing 40% in CIA repeats the CIA in the immediate semester. [HUMAN, confirmed] Failing the 40% CIA is a fail.",
+    "field": "cia_aggregate_percentage",
+    "operator": ">=",
+    "threshold": 40,
+    "applies_to": "MBA",
+    "exception_or_discretion": "Improvement option (R33).",
+    "exact_quote": "Minimum of 40% aggregate marks in the CIA of a course"
+  },
+  {
+    "clause_id": "R23-MCA-GROUP-PASS",
+    "condition": "Trimester PG (MCA, MSc(CS), MSc(DS)): CIA aggregate of at least 40%, ETE of at least 40% and 50% aggregate in each trimester. A student failing 40% in CIA repeats the CIA in the immediate semester. [HUMAN, confirmed] Failing the 40% CIA is a fail.",
+    "field": "cia_aggregate_percentage",
+    "operator": ">=",
+    "threshold": 40,
+    "applies_to": "MCA, MSc(CS), MSc(DS)",
+    "exception_or_discretion": "Improvement option (R33).",
+    "exact_quote": "Minimum of 40% aggregate marks in the CIA of a course"
+  },
+  {
+    "clause_id": "R24-INTERDISC-MASTERS",
+    "condition": "Interdisciplinary Master's (MA Economics, MSc Sustainable Development, MSc Strategic Management, MSc Data Analytics, MSc Behavioural Science): CIA of at least 40%, ESE/ETE of at least 40% and 50% aggregate at the end of the programme. [HUMAN, confirmed] Failing the 40% CIA is a fail. A student failing the ESE minimum repeats the ESE with internal scores valid, only for the first chance. Later chances need the whole course repeated, and the whole-course repeat counts as a new chance under R35.",
+    "field": "cia_aggregate_percentage",
+    "operator": ">=",
+    "threshold": 40,
+    "applies_to": "The five interdisciplinary Master's programmes",
+    "exception_or_discretion": "Supplementary is held only when the course is offered again.",
+    "exact_quote": "This is allowed only for first chance and in subsequent chances student must repeat the entire course by attending the classes and assessments again when the particular course is offered."
+  },
+  {
+    "clause_id": "R25-BTECH-PRACTICAL-40",
+    "condition": "BTech theory+practical courses: minimum 40% in the practical component to be eligible for the theory ESE. A failing student repeats the practical CIA immediately after results, passes the course, and becomes ESE-eligible only in the supplementary of the subsequent semester.",
+    "field": "practical_component_percentage",
+    "operator": ">=",
+    "threshold": 40,
+    "applies_to": "BTech, courses with both theory and practical",
+    "exception_or_discretion": "None.",
+    "exact_quote": "Students who fail to get 40% in practical shall repeat CIA of the practical immediately after the announcement of the results and pass in the course to become eligible for the ESE in the supplementary examinations conducted in the subsequent semester."
+  },
+  {
+    "clause_id": "R26-BTECH-PASS",
+    "condition": "BTech pass criteria. Theory+practical: 40% aggregate, 40% practical CIA and 40% theory ESE. Theory-only or practical-only: 40% for ESE+CIA with 40% in ESE separately. [HUMAN, confirmed] Semester aggregate is strictly 40% for all BTech semesters (BTech only). [HUMAN] Weightage for theory+practical is CIA 65, attendance 5, ESE 30.",
+    "field": "semester_aggregate_percentage",
+    "operator": ">=",
+    "threshold": 40,
+    "applies_to": "BTech, all semesters",
+    "exception_or_discretion": "The 40% semester aggregate comes from the human answer; the BTech source section states none.",
+    "exact_quote": "For courses with only theory or practical the student shall pass with minimum marks of 40% for ESE+CIA with minimum of 40% in ESE separately."
+  },
+  {
+    "clause_id": "R27-ARCH-CIA-50",
+    "condition": "Architecture: minimum 50% CIA to be eligible for the ESE in theory courses and for the VIVA VOCE (ESE) in studio courses. A student failing the CIA is not eligible for the ESE until the CIA is repeated and passed, with ESE eligibility in the next semester's supplementary.",
+    "field": "cia_percentage",
+    "operator": ">=",
+    "threshold": 50,
+    "applies_to": "School of Architecture, theory and studio courses",
+    "exception_or_discretion": "None.",
+    "exact_quote": "A student who fails the CIA of a course is not eligible to write the ESE and shall repeat CIA immediately after the announcement of the results and pass the CIA, to become eligible for the ESE in the supplementary examinations conducted in the subsequent semester."
+  },
+  {
+    "clause_id": "R28-ARCH-PASS",
+    "condition": "[HUMAN] Architecture follows its own criteria; the BTech criteria are removed over Architecture. Per course: aggregate 45%, CIA 50%, ESE 40%. Overall 50% aggregate and a pass in all courses to pass the semester.",
+    "field": "course_aggregate_percentage",
+    "operator": ">=",
+    "threshold": 45,
+    "applies_to": "School of Architecture",
+    "exception_or_discretion": "None.",
+    "exact_quote": "A student shall pass each course with a minimum aggregate (CIA+ESE) of 45% and a minimum CIA Score of 50% and ESE score of 40%."
+  },
+  {
+    "clause_id": "R29-ARCH-STUDIO-SEQ",
+    "condition": "A pass in a Major Studio course is required to register for the subsequent Major Studio course.",
+    "field": "previous_major_studio_passed",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "School of Architecture",
+    "exception_or_discretion": "None.",
+    "exact_quote": "A pass in any Architectural Design Studio [Major Studio] Course necessary to be eligible to register for the subsequent Architectural-Design Studio [Major Studio] Course."
+  },
+  {
+    "clause_id": "R30-ARCH-INTERNSHIP",
+    "condition": "A pass in Internship Semester 9 is required to appear for the Architectural design studio of semester 10.",
+    "field": "semester_9_internship_passed",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "School of Architecture",
+    "exception_or_discretion": "None.",
+    "exact_quote": "A pass in Internship Semester 9 is necessary to appear for the Architectural design studio of semester 10."
+  },
+  {
+    "clause_id": "R31-PG-PROGRAMME-50",
+    "condition": "PG programmes: scoring 40% or more in individual courses but less than 50% aggregate at the end of the programme counts as failing the programme. The student can improve by repeating any of the courses.",
+    "field": "programme_aggregate_percentage",
+    "operator": ">=",
+    "threshold": 50,
+    "applies_to": "PG programmes",
+    "exception_or_discretion": "Repeat any course to improve.",
+    "exact_quote": "For PG programmes, the students who score 40% or more in individual courses but fail to get 50% aggregate at the end of the programme are considered as failed in the programme."
+  },
+  {
+    "clause_id": "R32-PRACTICAL-ESE-MIN",
+    "condition": "[HUMAN, confirmed] Practical courses with continuous and comprehensive assessment: the ESE has a minimum of 40%.",
+    "field": "practical_ese_percentage",
+    "operator": ">=",
+    "threshold": 40,
+    "applies_to": "Practical courses with continuous and comprehensive assessment",
+    "exception_or_discretion": "None.",
+    "exact_quote": "For courses with both continuous and comprehensive assessment, ESE will have a minimum required percentage as prescribed by each programme."
+  },
+  {
+    "clause_id": "R33-IMPROVEMENT",
+    "condition": "Students below 50% semester aggregate may improve one or more courses of the failed semester in supplementary examinations. They may choose CIA, ESE/ETE or both, and the higher score counts.",
+    "field": "semester_aggregate_percentage",
+    "operator": "<",
+    "threshold": 50,
+    "applies_to": "70/30 programmes, Psychology PG, MBA, MCA/MSc(CS)/MSc(DS). Interdisciplinary Master's improve at programme end (R24). BTech uses 40% (R26).",
+    "exception_or_discretion": "None.",
+    "exact_quote": "Students who do not achieve the minimum semester course- aggregate of 50% shall have a chance to improve one or more courses from the failed semester during the supplementary examinations."
+  },
+  {
+    "clause_id": "R34-ESE-FAIL-REPEAT-ESE-ONLY",
+    "condition": "A student failing due to less than the ESE minimum repeats the ESE only. Internal scores remain valid.",
+    "field": "ese_percentage",
+    "operator": "<",
+    "threshold": 40,
+    "applies_to": "Psychology PG and interdisciplinary Master's (source pp. 13, 25)",
+    "exception_or_discretion": "Interdisciplinary: first chance only (R24).",
+    "exact_quote": "Student failing a course due to less than minimum in ESE shall repeat the ESE while his/her internal scores shall remain valid."
+  },
+  {
+    "clause_id": "R35-SUPP-MAX-3",
+    "condition": "Maximum of three chances per course (not across the programme), including the first chance, with the same syllabus. [HUMAN] Every attempt counts as a chance: the first regular attempt, CIA repeats, medical-shortage failures, late-certificate backlogs, a fine-paid attempt after a late certificate and a later supplementary (counted as two chances), supplementary ESE attempts after an ordinary ESE fail, and whole-course repeats for interdisciplinary Master's (R24). [HUMAN] Once the three chances in a course are used up without clearing it, the student is barred from higher studies until the course is cleared, within the 7-year limit (R38). Later attempts follow the syllabus/pattern applicable to the course for the relevant academic year. A final-year student in this position is blocked from graduating only until the course is cleared within the 7 years, not permanently.",
+    "field": "attempts_used_including_first_per_course",
+    "operator": "<=",
+    "threshold": 3,
+    "applies_to": "Repeating students, both batch versions; counted per course",
+    "exception_or_discretion": "After three chances: barred from higher studies until the course is cleared, within 7 years, under the then-applicable syllabus (human).",
+    "exact_quote": "A Repeating student is permitted for a maximum of only three available chances including the first chance with the same syllabus/curriculum."
+  },
+  {
+    "clause_id": "R36-SUPP-2023-ELIG",
+    "condition": "A student who fails one or more ESE courses may appear for supplementary examinations in the subsequent semester. [HUMAN] A student who fails the supplementary is considered as having a backlog and is not eligible for higher years.",
+    "field": "failed_ese_courses_count",
+    "operator": ">=",
+    "threshold": 1,
+    "applies_to": "2023 batch and previous batches",
+    "exception_or_discretion": "Failing the supplementary: backlog, not eligible for higher years (human).",
+    "exact_quote": "A student who fails in one or more courses of the ESE in any semester is permitted to appear for the supplementary examinations in the subsequent semester."
+  },
+  {
+    "clause_id": "R37-SUPP-2024-ELIG",
+    "condition": "A student who fails one or more ESE courses may appear for the immediate supplementary at the beginning of the subsequent semester. Failing it gives the next chance only after one year, with the regular odd/even semesters. [HUMAN] Applied per the source, for the 2024 batch onwards only. A student who fails after the one-year wait is considered as having a backlog and is not eligible for higher years. The per-course three-chance cap (R35) also applies.",
+    "field": "failed_ese_courses_count",
+    "operator": ">=",
+    "threshold": 1,
+    "applies_to": "2024 batch onwards",
+    "exception_or_discretion": "Failing after the one-year wait: backlog, not eligible for higher years (human).",
+    "exact_quote": "Students who do not pass the courses in the immediate supplementary examinations will get the next chance only after one year along with the regular odd/even semesters"
+  },
+  {
+    "clause_id": "R38-MAX-DURATION-7Y",
+    "condition": "Maximum duration to complete the programme for NEP batch. [HUMAN] The three-chance cap (R35) does not override this limit: a blocked student can continue within the 7 years.",
+    "field": "years_since_enrollment",
+    "operator": "<=",
+    "threshold": 7,
+    "applies_to": "NEP batch",
+    "exception_or_discretion": "Blocked students may continue within the 7-year window (human).",
+    "exact_quote": "The Maximum duration to complete a programme for NEP batch is seven years after the enrollment to a programme"
+  },
+  {
+    "clause_id": "R39-SUPP-APPLICATION",
+    "condition": "Application for the repeat examination through the student portal (ERP / Knowledge Pro) within the notified last date. Notifications appear on the University website at least 30 days before the examinations. [HUMAN, confirmed] Only an expected timeline is given, not fixed dates.",
+    "field": "application_submitted_before_deadline",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "Students seeking repeat/supplementary examinations",
+    "exception_or_discretion": "None.",
+    "exact_quote": "A student seeking to appear for the repeat examination shall apply through their ERP student portal within the last date notified for submission of applications."
+  },
+  {
+    "clause_id": "R40-SUPP-FINAL-PENULTIMATE",
+    "condition": "Final-semester students with a backlog in the penultimate semester may take a special supplementary held at the beginning of the last semester. Attendance rules apply (R17).",
+    "field": "in_final_semester_with_penultimate_backlog",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "Final-semester students",
+    "exception_or_discretion": "Expected timeline only (human).",
+    "exact_quote": "Students who are in the final semester of the programme and have a backlog of the courses in the penultimate semester may take up a special supplementary examination held in the beginning of the last semester."
+  },
+  {
+    "clause_id": "R41-SUPP-FINAL-ODD",
+    "condition": "Final year students with backlogs in odd semesters get another chance in the odd-semester supplementary held in April-May. Not eligible for that year's convocation. A provisional certificate is available on request. Attendance rules apply (R17).",
+    "field": "final_year_odd_semester_backlog",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "Final year students",
+    "exception_or_discretion": "Expected timeline only (human).",
+    "exact_quote": "Final year Students with backlogs in odd semesters will be given another chance to pass the courses in the odd semester supplementary examinations held in the month of April-May."
+  },
+  {
+    "clause_id": "R42-SUPP-FINAL-FAIL",
+    "condition": "Final year students failing final semester courses can repeat them in the special supplementary held immediately after results. Not eligible for that year's convocation. Attendance rules apply (R17).",
+    "field": "failed_final_semester_courses",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "Final year students",
+    "exception_or_discretion": "Expected timeline only (human).",
+    "exact_quote": "Final year students failing in the final semester courses can repeat those courses in the special supplementary examination which will be held immediately after the announcement of results."
+  },
+  {
+    "clause_id": "R43-MBA-SUPP",
+    "condition": "MBA: failures in up to 4 trimesters take supplementaries in subsequent semesters. 5th trimester failures take a special supplementary immediately after results. 6th trimester failures take a special supplementary in May and are not eligible for that year's convocation. A special supplementary is held in February for final year students with backlogs. Attendance rules apply (R17).",
+    "field": "failed_trimester_number",
+    "operator": "<=",
+    "threshold": 4,
+    "applies_to": "MBA",
+    "exception_or_discretion": "5th and 6th trimester special supplementaries as stated. Expected timeline only (human).",
+    "exact_quote": "Students failing in any Trimester (up to 4 trimesters) can take up the supplementary examinations in the subsequent semesters."
+  },
+  {
+    "clause_id": "R44-CIA-REPEAT-PROCEDURE",
+    "condition": "[HUMAN] CIA repeat forms can be downloaded online and submitted online or in person at the Office of Examinations. This overrides the source text, which says personal submission. After verification and fee payment, the application goes to the Dean's office.",
+    "field": "cia_repeat_form_submitted",
+    "operator": "==",
+    "threshold": true,
+    "applies_to": "All CIA repeat applications",
+    "exception_or_discretion": "Human override: online or in person.",
+    "exact_quote": "The applicants should submit the duly filled form to the office of examinations personally."
+  },
+  {
+    "clause_id": "R45-CIA-REPEAT-LIMITS",
+    "condition": "Maximum of two courses at a time for CIA repeat. It runs as a 30-hour tutorial within 30 days, at most 2 hours per day. All three CIA components are completed under a tutor. MBA: 10 contact hours plus 20 library hours.",
+    "field": "courses_in_cia_repeat",
+    "operator": "<=",
+    "threshold": 2,
+    "applies_to": "All CIA repeat applicants",
+    "exception_or_discretion": "None.",
+    "exact_quote": "The maximum number of courses allowed for CIA repeat at a time is two."
+  },
+  {
+    "clause_id": "R46-CIA-REPEAT-WINDOWS",
+    "condition": "CIA repeat timing: completed students apply in the July/December notifications. Final-semester students apply in the November notification. GATE-policy programmes (BTech, BArch, BBALLB, BALLB) apply in the subsequent semester. 70/30 programmes and MBA apply immediately after results.",
+    "field": "cia_repeat_application_window",
+    "operator": "within",
+    "threshold": "July/December; November; subsequent semester; immediately after results (by group)",
+    "applies_to": "Students failing a course due to low CIA",
+    "exception_or_discretion": "Expected timeline only (human).",
+    "exact_quote": "Students who are in the final semester but have failed in any of the courses in the previous semesters due to low scores in CIA can apply only for CIA repeat, which is notified in November on the University website."
+  },
+  {
+    "clause_id": "R50-YEAR1-TO-YEAR3",
+    "condition": "[HUMAN] To be eligible for third-year exams, all first-year exams must be cleared. Applies to every UG programme. A non-promoted student cannot sit higher-year exams.",
+    "field": "first_year_backlog_count",
+    "operator": "==",
+    "threshold": 0,
+    "applies_to": "Every UG programme",
+    "exception_or_discretion": "None.",
+    "exact_quote": "Students with backlogs in the first year will not be promoted to the third year in the case of UG programmes."
+  },
+  {
+    "clause_id": "R51-YEAR2-TO-YEAR4",
+    "condition": "[HUMAN] To be eligible for fourth-year exams, all exams up to the second year (first and second year) must be cleared. Applies to every UG programme.",
+    "field": "first_and_second_year_backlog_count",
+    "operator": "==",
+    "threshold": 0,
+    "applies_to": "Every UG programme",
+    "exception_or_discretion": "None.",
+    "exact_quote": "The student should pass in all the courses of the first and the second year to be promoted to the fourth year."
+  }
+]
