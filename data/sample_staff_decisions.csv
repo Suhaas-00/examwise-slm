@@ -1,0 +1,13 @@
+student_ref,exam,course,staff_decision
+SYN-1001,mse_eligibility,CS301,ELIGIBLE
+SYN-1001,ese_eligibility,CS301,ELIGIBLE
+SYN-1002,mse_eligibility,CS302,NOT_ELIGIBLE
+SYN-1002,ese_eligibility,CS302,NOT_ELIGIBLE
+SYN-1003,mse_eligibility,CS303,NOT_ELIGIBLE
+SYN-1003,ese_eligibility,CS303,NOT_ELIGIBLE
+SYN-1004,mse_eligibility,CS304,NOT_ELIGIBLE
+SYN-1004,ese_eligibility,CS304,NOT_ELIGIBLE
+SYN-1005,mse_eligibility,PS201,ELIGIBLE
+SYN-1005,ese_eligibility,PS201,INSUFFICIENT_RECORD
+SYN-1006,mse_eligibility,AR501,ELIGIBLE
+SYN-1006,ese_eligibility,AR501,ELIGIBLE

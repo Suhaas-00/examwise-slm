@@ -1,0 +1,37 @@
+# T2 Campus Intranet Deployment (DECISION D-1=T2)
+# Usage: cp .env.example .env && docker compose up -d
+services:
+  examwise:
+    build: .
+    container_name: examwise-slm
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data:ro
+      - ./models/gguf:/app/models/gguf:ro
+      - ./spec:/app/spec:ro
+      - ./config:/app/config:ro
+      - ./reports:/app/reports
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - intranet
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: examwise-tls
+    restart: unless-stopped
+    depends_on:
+      - examwise
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./deploy/nginx.conf.template:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    networks:
+      - intranet
+
+networks:
+  intranet:
+    driver: bridge

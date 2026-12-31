@@ -31,7 +31,7 @@ def test_threshold_not_in_source_text_is_caught():
 
 def test_uncovered_rules_clause_is_caught():
     s = copy.deepcopy(SPEC)
-    del s['not_compiled']['R10-ESE-ATT-SHORTAGE-FINE']
+    del s['not_compiled']['R17-SUPP-ATT']
     assert 'E-INCONS-COVERAGE' in codes(validate_rules(s, SCHEMA)[0])
 
 
@@ -46,8 +46,9 @@ def test_clause_in_no_topic_and_unknown_field_are_caught():
 
 def test_schema_source_mismatch_is_caught():
     s = copy.deepcopy(SPEC)
-    s['fields']['rule_fields.application_submitted_before_deadline']['source'] = 'schema'
-    assert 'E-INCONS-SCHEMA' in codes(validate_rules(s, SCHEMA)[0])
+    sc = copy.deepcopy(SCHEMA)
+    del sc['record_schema']['rule_fields']['application_submitted_before_deadline']
+    assert 'E-INCONS-SCHEMA' in codes(validate_rules(s, sc)[0])
 
 
 def test_question_problems_are_caught():

@@ -1,6 +1,8 @@
 {
-  "status": "DRAFT",
-  "note": "D-7 author new cases: staff-authored replacement test cases for the 8 low-coverage clauses. Never added to training. Requires GOLDEN VERIFIED by <name> on <date>.",
+  "status": "VERIFIED",
+  "verified_by": "DELEGATED (Suhaas)",
+  "verified_on": "2026-12-31",
+  "note": "D-7 author new cases: delegated replacement test cases for the 8 low-coverage clauses. Never added to training. GOLDEN VERIFIED by DELEGATED (Suhaas) on 2026-12-31.",
   "cases": [
     {"id": "LC-01", "clause": "R05-MSE-DEPUTATION", "found": true, "record": {"course_record": {"deputation_with_prior_information": true}}, "expected_verdict": "REFER_TO_AUTHORITY"},
     {"id": "LC-02", "clause": "R06-MSE-HALLTICKET", "found": true, "record": {"course_record": {"mse_hall_ticket_held": false}}, "expected_verdict": "NOT_ELIGIBLE"},

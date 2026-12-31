@@ -1,0 +1,11 @@
+{
+  "requests": 40,
+  "concurrency": 4,
+  "total_s": 8.2512,
+  "throughput_rps": 4.85,
+  "error_count": 0,
+  "latency_mean_ms": 815.74,
+  "latency_p95_ms": 1233.87,
+  "latency_max_ms": 1250.14,
+  "note": "Measures store + rule-evaluation overhead only; GGUF CPU inference latency is measured in reports/gguf_smoke.json (~12.3s mean)."
+}

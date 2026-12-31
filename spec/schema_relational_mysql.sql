@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS semester_record (
   student_id VARCHAR(64) NOT NULL REFERENCES student(student_id),
   semester   VARCHAR(32) NOT NULL,
   overall_attendance_pct DOUBLE CHECK (overall_attendance_pct BETWEEN 0 AND 100 OR overall_attendance_pct IS NULL),
+  attendance_fine_paid_before_last_working_day TINYINT(1),
   dues_fees TINYINT(1), dues_library TINYINT(1), dues_hostel TINYINT(1), dues_fines TINYINT(1),
   dues_exam_fees TINYINT(1), dues_transport TINYINT(1), dues_lab TINYINT(1),
   dress_code_compliance TINYINT(1),
@@ -59,6 +60,9 @@ CREATE TABLE IF NOT EXISTS course_record (
   ese_pct DOUBLE CHECK (ese_pct BETWEEN 0 AND 100 OR ese_pct IS NULL),
   course_aggregate_pct DOUBLE CHECK (course_aggregate_pct BETWEEN 0 AND 100 OR course_aggregate_pct IS NULL),
   attempts_used_including_first INT CHECK (attempts_used_including_first >= 0 OR attempts_used_including_first IS NULL),
+  medical_claimed TINYINT(1),
+  medical_certificate_from_hospital TINYINT(1),
+  medical_days_after_return INT CHECK (medical_days_after_return >= 0 OR medical_days_after_return IS NULL),
   as_of VARCHAR(64) NOT NULL,
   FOREIGN KEY (student_id, semester) REFERENCES semester_record(student_id, semester),
   PRIMARY KEY (student_id, semester, course_id)

@@ -1,0 +1,14 @@
+# Configurable list of 70/30 CIA/ESE split programmes (FLAGS.md F-06, R19 / R33).
+# Status: DELEGATED (Suhaas) on 2026-12-31. Replace with the official Academic Office list before live campus rollout.
+schema: 1
+status: DELEGATED_PLACEHOLDER
+confirmed_by: "DELEGATED (Suhaas)"
+confirmed_on: "2026-12-31"
+split_ratio: "70/30"
+programmes:
+  - "BA"
+  - "BSc"
+  - "BCom"
+  - "BBA"
+  - "MSc Chemistry"
+  - "MCom"

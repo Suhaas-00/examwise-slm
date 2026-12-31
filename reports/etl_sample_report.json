@@ -1,0 +1,10 @@
+{
+  "status": "OK",
+  "rows": 6,
+  "errors": [],
+  "flags": [],
+  "dropped_columns": [
+    "student_full_name",
+    "personal_email"
+  ]
+}

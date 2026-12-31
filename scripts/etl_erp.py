@@ -66,8 +66,9 @@ def run_etl(
     *,
     allow_unverified_test: bool = False,
     _crash_before_swap: bool = False,
+    decisions_path: Path = ROOT / 'spec' / 'decisions.yml',
 ) -> dict:
-    if not allow_unverified_test and not _privacy_is_signed():
+    if not allow_unverified_test and not _privacy_is_signed(decisions_path):
         return {'status': 'BLOCKED', 'errors': ['PRIVACY SIGNED not recorded (EN-12)'], 'flags': [], 'dropped_columns': []}
 
     cfg = yaml.safe_load(Path(mapping_path).read_text(encoding='utf-8'))

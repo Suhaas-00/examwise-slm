@@ -2,7 +2,7 @@ schema: 1
 applies_from_dsl_extension: "NOT BUILT (not approved)"
 versions:
   - version: "v2026.1"
-    state: "ACTIVE"
+    state: "SUPERSEDED"
     source_documents:
       - name: "spec/rules.yml"
         sha256: "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414"
@@ -12,10 +12,31 @@ versions:
     verifier: "Suhaas"
     verified_on: "2026-12-14"
     effective_from: "2026-01-01"
-    effective_to: null
+    effective_to: "2026-12-30"
     changed_clauses:
       - "INITIAL_BASELINE"
     golden_ok: true
     gates_ok: false
     gate_note: "E-SUIT-001 overridden by user ('Short of time'); aggregate_e2e=15/15->14/15, policy=6/6"
     trained_model_sha256: "6f2144ee408e75da84593fa0f266d7017c50a085edca7ef723ec421fec033e09"
+  - version: "v2026.1.1"
+    state: "ACTIVE"
+    source_documents:
+      - name: "spec/rules.yml"
+        sha256: "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414"
+    rules_sha256: "ffb056a95219c5c44fb54b8a22a9242bcc199fd6b5fa597ef734b738116f9414"
+    compiled_sha256: "09fe2b2396c9a1285f7ef44e86cbd0a665b0836c4733ced45fbbb0a5fa7d2039"
+    author: "exam-office-author"
+    verifier: "DELEGATED (Suhaas)"
+    verified_on: "2026-12-31"
+    effective_from: "2026-12-31"
+    effective_to: null
+    changed_clauses:
+      - "R10-ESE-ATT-SHORTAGE-FINE"
+      - "F-04-RULE-FIELDS-SCHEMA"
+      - "F-09-COURSE-TYPE-SCHEMA"
+      - "ESE-SHORTAGE-CLEARING"
+    golden_ok: true
+    gates_ok: false
+    gate_note: "Dataset rebuilt with R10 (6917 train rows); Colab Qwen2.5-3B-Instruct GPU retraining pending"
+    trained_model_sha256: null

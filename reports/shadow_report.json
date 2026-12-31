@@ -1,0 +1,66 @@
+{
+  "total": 12,
+  "agreed": 11,
+  "by_topic": {
+    "mse_eligibility": {
+      "agreed": 6,
+      "total": 6
+    },
+    "ese_eligibility": {
+      "agreed": 5,
+      "total": 6
+    }
+  },
+  "by_clause": {
+    "R01-MSE-ATT-75": {
+      "agreed": 6,
+      "total": 6
+    },
+    "R06-MSE-HALLTICKET": {
+      "agreed": 3,
+      "total": 3
+    },
+    "R07-EXAM-DRESS": {
+      "agreed": 5,
+      "total": 6
+    },
+    "R08-ESE-ATT-OVERALL-85": {
+      "agreed": 4,
+      "total": 4
+    },
+    "R09-ESE-ATT-PER-COURSE-75": {
+      "agreed": 4,
+      "total": 4
+    },
+    "R11-ESE-NO-DUES": {
+      "agreed": 2,
+      "total": 3
+    },
+    "R12-ESE-HALLTICKET": {
+      "agreed": 3,
+      "total": 4
+    },
+    "R10-ESE-ATT-SHORTAGE-FINE": {
+      "agreed": 2,
+      "total": 3
+    },
+    "R20-PSY-CIA-50": {
+      "agreed": 1,
+      "total": 1
+    },
+    "R27-ARCH-CIA-50": {
+      "agreed": 1,
+      "total": 1
+    }
+  },
+  "disagreements": [
+    {
+      "student_ref": "SYN-1002",
+      "exam": "ese_eligibility",
+      "course": "CS302",
+      "staff_decision": "NOT_ELIGIBLE",
+      "bot_verdict": "ELIGIBLE",
+      "triage": "UNTRIAGED"
+    }
+  ]
+}

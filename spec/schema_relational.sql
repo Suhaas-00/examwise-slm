@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS semester_record (
   student_id TEXT NOT NULL REFERENCES student(student_id),
   semester   TEXT NOT NULL,
   overall_attendance_pct NUMERIC CHECK (overall_attendance_pct BETWEEN 0 AND 100 OR overall_attendance_pct IS NULL),
+  attendance_fine_paid_before_last_working_day INTEGER CHECK (attendance_fine_paid_before_last_working_day IN (0, 1) OR attendance_fine_paid_before_last_working_day IS NULL),
   dues_fees INTEGER CHECK (dues_fees IN (0, 1) OR dues_fees IS NULL),
   dues_library INTEGER CHECK (dues_library IN (0, 1) OR dues_library IS NULL),
   dues_hostel INTEGER CHECK (dues_hostel IN (0, 1) OR dues_hostel IS NULL),
@@ -66,6 +67,9 @@ CREATE TABLE IF NOT EXISTS course_record (
   ese_pct NUMERIC CHECK (ese_pct BETWEEN 0 AND 100 OR ese_pct IS NULL),
   course_aggregate_pct NUMERIC CHECK (course_aggregate_pct BETWEEN 0 AND 100 OR course_aggregate_pct IS NULL),
   attempts_used_including_first INTEGER CHECK (attempts_used_including_first >= 0 OR attempts_used_including_first IS NULL),
+  medical_claimed INTEGER CHECK (medical_claimed IN (0, 1) OR medical_claimed IS NULL),
+  medical_certificate_from_hospital INTEGER CHECK (medical_certificate_from_hospital IN (0, 1) OR medical_certificate_from_hospital IS NULL),
+  medical_days_after_return INTEGER CHECK (medical_days_after_return >= 0 OR medical_days_after_return IS NULL),
   as_of TEXT NOT NULL,
   FOREIGN KEY (student_id, semester) REFERENCES semester_record(student_id, semester),
   PRIMARY KEY (student_id, semester, course_id)

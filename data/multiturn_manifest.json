@@ -1,0 +1,16 @@
+{
+  "prompt_format_version": "v2",
+  "seed": 2027,
+  "rows": 420,
+  "counts_by_pattern": {
+    "ask_complete": 60,
+    "missing_slot": 60,
+    "supply_slot": 60,
+    "switch_topic": 60,
+    "switch_course": 60,
+    "correct_slot": 60,
+    "policy_followup": 60
+  },
+  "sha256": "d1c2c8168dd5769c1ff16a346197c0c466cfd15e54ccd11fd8187407d08e7cb6",
+  "status": "PREPARED_FOR_COLAB_V2"
+}

@@ -33,3 +33,34 @@ evidence:
       rules.yml R04 carries a human override that sets the limit from programme_level alone (UG 3, PG 1),
       and programme_level IS in the schema. The more specific rule text is followed; the golden case is NOT edited
       (it is the user's file). The case stays listed in every evaluation report as an accepted disagreement.
+  - sentence: "Lock recommended defaults (D-1=T2, D-4=P-A, D-5=no, D-10=yes); R10 draft table with ESE shortage clearing; safe delegated defaults (F-02, F-06, F-08, F-09); Record delegated sign-offs as DELEGATED (Suhaas) on 2026-12-31"
+    date: 2026-12-31
+    applied_as: >
+      D-1: T2 (campus intranet); D-4: P-A (snapshot ETL); D-5: no (nightly oracle replay); D-10: yes (E7 v2 prep/code);
+      D-11: documented in docs/D11_DERIVED_FIELDS.md and spec/record_schema.json;
+      F-02: attempts <= 3 stays ELIGIBLE; F-03: delegated spec/questions.json accepted;
+      F-04: 10 rule_fields added to spec/record_schema.json; F-06: config/programmes_70_30.yml created;
+      F-08: skipped clause numbers confirmed intentional; F-09: NULL=INSUFFICIENT_RECORD + course_type added;
+      F-10: R10-ESE-ATT-SHORTAGE-FINE compiled as executable decision_table (valid medical -> supplementary,
+      fine flag = attendance_fine_paid_before_last_working_day, R10 ELIGIBLE clears R08/R09 shortage in ese_eligibility);
+      ETL SOURCE CONFIRMED: DELEGATED (Suhaas) on 2026-12-31 (synthetic ERP sample);
+      PRIVACY SIGNED by DELEGATED (Suhaas) on 2026-12-31 (SYNTHETIC/STAGING ONLY - university DPO must counter-sign before official student data);
+      ACCEPT PILOT: BTech (SYNTHETIC STAGING), 2027-01-15, exit criteria: 0 halluc/invalid_json, >=95% shadow agreement, review queue active for NOT_ELIGIBLE;
+      GOLDEN VERIFIED by DELEGATED (Suhaas) on 2026-12-31: spec/golden/low_coverage_draft.json.
+# Delegated E6/E7 governance markers (STAGING/SYNTHETIC ONLY; real university DPO must re-sign for live student PII)
+governance_mode: "DELEGATED_STAGING"
+privacy_signoff: "PRIVACY SIGNED by DELEGATED (Suhaas) on 2026-12-31"
+etl_source_confirmed: "ETL SOURCE CONFIRMED by DELEGATED (Suhaas) on 2026-12-31"
+pilot_acceptance: "ACCEPT PILOT: BTech (SYNTHETIC STAGING), 2027-01-15, exit criteria: 0 halluc/invalid_json, >=95% shadow agreement, human review queue active for NOT_ELIGIBLE"
+architecture_decisions:
+  D-1: "T2 (campus intranet)"
+  D-4: "P-A (snapshot ETL)"
+  D-5: "no (nightly oracle replay)"
+  D-10: "yes (E7 v2 session-aware EXTRACT prep/code)"
+  D-11: "docs/D11_DERIVED_FIELDS.md (all 10 rule_fields defined)"
+  F-02: "attempts <= 3 stays ELIGIBLE"
+  F-06: "config/programmes_70_30.yml"
+  F-08: "skipped R03, R13-R16, R18, R47-R49 confirmed intentional"
+  F-09: "NULL means not recorded (INSUFFICIENT_RECORD); course_type added to schema"
+  F-10: "R10-ESE-ATT-SHORTAGE-FINE executable decision_table (valid medical -> supplementary; R10 clears R08/R09)"
+
