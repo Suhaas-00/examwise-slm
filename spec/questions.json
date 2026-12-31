@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": 1,
-  "status": "AI DRAFT written for this kit. Your uploaded questions.json was byte-identical to test.json (a duplicate of the golden set), so it contained NO question variants. Please review, extend with real anonymized phrasings, or send the intended file.",
+  "status": "ACCEPTED_DELEGATED (DELEGATED (Suhaas) on 2026-12-31). Replace or extend with real anonymised student phrasings before live campus rollout (FLAGS.md F-03 / F-18).",
   "placeholders": [
    "{sid}",
    "{course}",

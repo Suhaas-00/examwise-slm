@@ -9,8 +9,8 @@ fields:
     action: "Contact the examination office to verify your enrolment and course registration."
   programme_list_70_30:
     label: "70/30 CIA-ESE split programme list"
-    owner: "TO_CONFIRM"
-    action: "Programme split classification is pending confirmation from the academic office."
+    owner: "Academic Office"
+    action: "Review config/programmes_70_30.yml (currently DELEGATED_PLACEHOLDER) before campus launch."
   student.student_id:
     label: "Student ID"
     owner: "Admissions / Registrar"
@@ -25,7 +25,10 @@ fields:
     owner: "Admissions / Registrar"
   student.years_since_enrollment:
     label: "Years since enrollment"
-    owner: "TO_CONFIRM"
+    owner: "Admissions / Registrar"
+  course_record.course_type:
+    label: "Course type (theory / practical / theory_and_practical)"
+    owner: "Academic Office"
   course_record.course_attendance_percentage_last_working_day:
     label: "Course attendance percentage"
     owner: "Course faculty / ERP attendance"
@@ -52,7 +55,7 @@ fields:
     owner: "Examination office"
   course_record.deputation_with_prior_information:
     label: "University deputation approval"
-    owner: "TO_CONFIRM"
+    owner: "Dean / Controller of Examinations"
   course_record.repeat_mse_attempts_used:
     label: "Repeat MSE attempts used"
     owner: "Examination office"
@@ -62,9 +65,21 @@ fields:
   course_record.attempts_used_including_first_per_course:
     label: "Course attempts used"
     owner: "Examination office"
+  course_record.medical_case.claimed:
+    label: "Medical leave claimed"
+    owner: "Examination office"
+  course_record.medical_case.certificate_from_hospital:
+    label: "Hospital-issued medical certificate validated"
+    owner: "Examination office"
+  course_record.medical_case.days_after_return_to_college:
+    label: "Days after return to submit medical certificate"
+    owner: "Examination office"
   semester_record.overall_attendance_percentage_last_working_day:
     label: "Overall semester attendance percentage"
     owner: "ERP attendance"
+  semester_record.attendance_fine_paid_before_last_working_day:
+    label: "Attendance shortage fine paid before last working day"
+    owner: "Accounts / Finance"
   semester_record.dress_code_compliance:
     label: "Exam dress code compliance"
     owner: "Examination office"
@@ -103,31 +118,31 @@ fields:
     owner: "Department / Lab"
   rule_fields.application_submitted_before_deadline:
     label: "Application submitted before deadline"
-    owner: "TO_CONFIRM"
+    owner: "Examination office"
   rule_fields.courses_in_cia_repeat:
     label: "Courses in CIA repeat"
-    owner: "TO_CONFIRM"
+    owner: "Examination office"
   rule_fields.failed_ese_courses_count:
     label: "Failed ESE courses count"
-    owner: "TO_CONFIRM"
+    owner: "Examination office"
   rule_fields.failed_final_semester_courses:
     label: "Failed final semester courses"
-    owner: "TO_CONFIRM"
+    owner: "Examination office"
   rule_fields.failed_trimester_number:
     label: "Failed trimester number"
-    owner: "TO_CONFIRM"
+    owner: "Examination office (MBA)"
   rule_fields.final_year_odd_semester_backlog:
     label: "Final year odd semester backlog"
-    owner: "TO_CONFIRM"
+    owner: "Examination office"
   rule_fields.in_final_semester_with_penultimate_backlog:
     label: "In final semester with penultimate backlog"
-    owner: "TO_CONFIRM"
+    owner: "Examination office"
   rule_fields.previous_major_studio_passed:
     label: "Previous major studio passed"
-    owner: "TO_CONFIRM"
+    owner: "Architecture Department"
   rule_fields.programme_aggregate_percentage:
     label: "Programme aggregate percentage"
-    owner: "TO_CONFIRM"
+    owner: "Examination office"
   rule_fields.semester_9_internship_passed:
     label: "Semester 9 internship passed"
-    owner: "TO_CONFIRM"
+    owner: "Architecture Department"

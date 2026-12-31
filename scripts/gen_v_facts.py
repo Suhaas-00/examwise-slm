@@ -15,6 +15,7 @@ COLUMN_MAP = {
     'student.batch_year': ('student', 'batch_year', 'num'),
     'student.years_since_enrollment': ('student', 'years_since_enrollment', 'num'),
     'semester_record.overall_attendance_percentage_last_working_day': ('semester_record', 'overall_attendance_pct', 'num'),
+    'semester_record.attendance_fine_paid_before_last_working_day': ('semester_record', 'attendance_fine_paid_before_last_working_day', 'bool'),
     'semester_record.dues.fees': ('semester_record', 'dues_fees', 'bool'),
     'semester_record.dues.library': ('semester_record', 'dues_library', 'bool'),
     'semester_record.dues.hostel': ('semester_record', 'dues_hostel', 'bool'),
@@ -38,6 +39,9 @@ COLUMN_MAP = {
     'course_record.ese_percentage': ('course_record', 'ese_pct', 'num'),
     'course_record.course_aggregate_percentage': ('course_record', 'course_aggregate_pct', 'num'),
     'course_record.attempts_used_including_first_per_course': ('course_record', 'attempts_used_including_first', 'num'),
+    'course_record.medical_case.claimed': ('course_record', 'medical_claimed', 'bool'),
+    'course_record.medical_case.certificate_from_hospital': ('course_record', 'medical_certificate_from_hospital', 'bool'),
+    'course_record.medical_case.days_after_return_to_college': ('course_record', 'medical_days_after_return', 'num'),
 }
 
 

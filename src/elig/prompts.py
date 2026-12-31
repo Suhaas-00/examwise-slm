@@ -67,7 +67,12 @@ def clause_card(cl):
         lines.append(f"blocked: needs {cl['blocked']['key']}")
     lines += [f'scope: {cond_text(c)}' for c in cl.get('scope', [])]
     lines += [f'trigger: {cond_text(c)}' for c in cl.get('trigger', [])]
-    lines += [f'check: {cond_text(c)}' for c in cl['checks']]
+    if cl.get('decision_table'):
+        for row in cl['decision_table']['rows']:
+            cond = ' AND '.join(cond_text(c) for c in row.get('when', [])) or 'DEFAULT'
+            lines.append(f"row {row['id']}: IF {cond} THEN {row['verdict']} ({row['explanation']})")
+    else:
+        lines += [f'check: {cond_text(c)}' for c in cl['checks']]
     if cl.get('pass_verdict'):
         lines.append(f"if met: {cl['pass_verdict']} authority={cl['authority']}")
     if cl.get('see_also'):
@@ -78,7 +83,11 @@ def clause_card(cl):
 
 def needed_fields(cl):
     out = []
-    for c in cl.get('scope', []) + cl.get('trigger', []) + cl['checks']:
+    conds = list(cl.get('scope', [])) + list(cl.get('trigger', [])) + list(cl.get('checks', []))
+    if cl.get('decision_table'):
+        for row in cl['decision_table']['rows']:
+            conds += list(row.get('when', []))
+    for c in conds:
         for p in cond_fields(c):
             if p not in out:
                 out.append(p)

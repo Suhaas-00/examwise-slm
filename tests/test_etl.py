@@ -118,8 +118,10 @@ def test_privacy_gate_refuses_official_load_without_privacy_signed(tmp_path):
     etl = _load('etl_erp')
     db = tmp_path / 'official.db'
     c1 = tmp_path / 'export1.csv'
+    unsigned = tmp_path / 'decisions_unsigned.yml'
+    unsigned.write_text('accepted_golden_disagreements: [9]\n', encoding='utf-8')
     _write_csv(c1, _base_rows(2))
-    res = etl.run_etl(c1, db, ROOT / 'config' / 'etl_mapping.yml', allow_unverified_test=False)
+    res = etl.run_etl(c1, db, ROOT / 'config' / 'etl_mapping.yml', allow_unverified_test=False, decisions_path=unsigned)
     assert res['status'] == 'BLOCKED'
     assert 'PRIVACY SIGNED' in ' '.join(res['errors'])
 

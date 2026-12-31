@@ -857,6 +857,93 @@
    "tags": [
     "scope"
    ]
+  },
+  {
+   "id": "XD-39",
+   "clause": "R10-ESE-ATT-SHORTAGE-FINE",
+   "record": {
+    "semester_record": {
+     "overall_attendance_percentage_last_working_day": 90
+    },
+    "course_record": {
+     "course_attendance_percentage_last_working_day": 80
+    }
+   },
+   "found": true,
+   "expected_verdict": "NOT_APPLICABLE",
+   "tags": ["r10", "no_shortage"]
+  },
+  {
+   "id": "XD-40",
+   "clause": "R10-ESE-ATT-SHORTAGE-FINE",
+   "record": {
+    "semester_record": {
+     "overall_attendance_percentage_last_working_day": 80,
+     "attendance_fine_paid_before_last_working_day": true
+    },
+    "course_record": {
+     "course_attendance_percentage_last_working_day": 70,
+     "medical_case": {"claimed": false}
+    }
+   },
+   "found": true,
+   "expected_verdict": "ELIGIBLE",
+   "tags": ["r10", "fine_paid"]
+  },
+  {
+   "id": "XD-41",
+   "clause": "R10-ESE-ATT-SHORTAGE-FINE",
+   "record": {
+    "semester_record": {
+     "overall_attendance_percentage_last_working_day": 80,
+     "attendance_fine_paid_before_last_working_day": false
+    },
+    "course_record": {
+     "course_attendance_percentage_last_working_day": 70,
+     "medical_case": {"claimed": false}
+    }
+   },
+   "found": true,
+   "expected_verdict": "NOT_ELIGIBLE",
+   "tags": ["r10", "fine_unpaid"]
+  },
+  {
+   "id": "XD-42",
+   "clause": "R10-ESE-ATT-SHORTAGE-FINE",
+   "record": {
+    "semester_record": {
+     "overall_attendance_percentage_last_working_day": 80,
+     "attendance_fine_paid_before_last_working_day": true
+    },
+    "course_record": {
+     "course_attendance_percentage_last_working_day": 70,
+     "medical_case": {
+      "claimed": true,
+      "certificate_from_hospital": true,
+      "days_after_return_to_college": 5
+     }
+    }
+   },
+   "found": true,
+   "expected_verdict": "NOT_ELIGIBLE",
+   "tags": ["r10", "valid_medical"]
+  },
+  {
+   "id": "XD-43",
+   "clause": "R10-ESE-ATT-SHORTAGE-FINE",
+   "record": {
+    "semester_record": {
+     "overall_attendance_percentage_last_working_day": 74,
+     "attendance_fine_paid_before_last_working_day": true
+    },
+    "course_record": {
+     "course_attendance_percentage_last_working_day": 80,
+     "medical_case": {"claimed": false}
+    }
+   },
+   "found": true,
+   "expected_verdict": "NOT_ELIGIBLE",
+   "tags": ["r10", "below_75"]
   }
  ],
  "extract_cases": [

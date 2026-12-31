@@ -125,12 +125,13 @@ class SqliteFactStore:
                 )
                 if sem:
                     con.execute(
-                        'INSERT OR REPLACE INTO semester_record (student_id, semester, overall_attendance_pct, dues_fees, dues_library, dues_hostel, '
+                        'INSERT OR REPLACE INTO semester_record (student_id, semester, overall_attendance_pct, attendance_fine_paid_before_last_working_day, dues_fees, dues_library, dues_hostel, '
                         'dues_fines, dues_exam_fees, dues_transport, dues_lab, dress_code_compliance, ese_hall_ticket_cleared_by_exam_office, '
-                        'semester_aggregate_pct, year1_backlog_count, year1_and_year2_backlog_count, as_of) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                        'semester_aggregate_pct, year1_backlog_count, year1_and_year2_backlog_count, as_of) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                         (
                             sid, sem,
                             flat.get('semester_record.overall_attendance_percentage_last_working_day'),
+                            _b(flat.get('semester_record.attendance_fine_paid_before_last_working_day')),
                             _b(flat.get('semester_record.dues.fees')),
                             _b(flat.get('semester_record.dues.library')),
                             _b(flat.get('semester_record.dues.hostel')),
@@ -154,7 +155,8 @@ class SqliteFactStore:
                     con.execute(
                         'INSERT OR REPLACE INTO course_record (student_id, semester, course_id, course_attendance_pct, mse_hall_ticket_held, '
                         'repeat_mse_attempts_used, repeat_mse_fee_paid, deputation_with_prior_information, cia_pct, practical_component_pct, '
-                        'practical_ese_pct, ese_pct, course_aggregate_pct, attempts_used_including_first, as_of) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                        'practical_ese_pct, ese_pct, course_aggregate_pct, attempts_used_including_first, '
+                        'medical_claimed, medical_certificate_from_hospital, medical_days_after_return, as_of) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                         (
                             sid, sem, cid,
                             flat.get('course_record.course_attendance_percentage_last_working_day'),
@@ -168,6 +170,9 @@ class SqliteFactStore:
                             flat.get('course_record.ese_percentage'),
                             flat.get('course_record.course_aggregate_percentage'),
                             flat.get('course_record.attempts_used_including_first_per_course'),
+                            _b(flat.get('course_record.medical_case.claimed')),
+                            _b(flat.get('course_record.medical_case.certificate_from_hospital')),
+                            flat.get('course_record.medical_case.days_after_return_to_college'),
                             as_of,
                         ),
                     )

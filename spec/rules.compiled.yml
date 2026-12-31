@@ -56,6 +56,7 @@ fields:
   student.batch_year: {type: integer, source: schema}
   student.years_since_enrollment: {type: number, source: schema}
   semester_record.overall_attendance_percentage_last_working_day: {type: number, source: schema}
+  semester_record.attendance_fine_paid_before_last_working_day: {type: boolean, source: schema}
   semester_record.dues.fees: {type: boolean, source: schema}
   semester_record.dues.library: {type: boolean, source: schema}
   semester_record.dues.hostel: {type: boolean, source: schema}
@@ -80,21 +81,23 @@ fields:
   course_record.ese_percentage: {type: number, source: schema}
   course_record.course_aggregate_percentage: {type: number, source: schema}
   course_record.attempts_used_including_first_per_course: {type: integer, source: schema}
-  rule_fields.application_submitted_before_deadline: {type: boolean, source: rule_fields}
-  rule_fields.courses_in_cia_repeat: {type: integer, source: rule_fields}
-  rule_fields.failed_ese_courses_count: {type: integer, source: rule_fields}
-  rule_fields.failed_final_semester_courses: {type: boolean, source: rule_fields}
-  rule_fields.failed_trimester_number: {type: integer, source: rule_fields}
-  rule_fields.final_year_odd_semester_backlog: {type: boolean, source: rule_fields}
-  rule_fields.in_final_semester_with_penultimate_backlog: {type: boolean, source: rule_fields}
-  rule_fields.previous_major_studio_passed: {type: boolean, source: rule_fields}
-  rule_fields.programme_aggregate_percentage: {type: number, source: rule_fields}
-  rule_fields.semester_9_internship_passed: {type: boolean, source: rule_fields}
+  course_record.medical_case.claimed: {type: boolean, source: schema}
+  course_record.medical_case.certificate_from_hospital: {type: boolean, source: schema}
+  course_record.medical_case.days_after_return_to_college: {type: integer, source: schema}
+  rule_fields.application_submitted_before_deadline: {type: boolean, source: schema}
+  rule_fields.courses_in_cia_repeat: {type: integer, source: schema}
+  rule_fields.failed_ese_courses_count: {type: integer, source: schema}
+  rule_fields.failed_final_semester_courses: {type: boolean, source: schema}
+  rule_fields.failed_trimester_number: {type: integer, source: schema}
+  rule_fields.final_year_odd_semester_backlog: {type: boolean, source: schema}
+  rule_fields.in_final_semester_with_penultimate_backlog: {type: boolean, source: schema}
+  rule_fields.previous_major_studio_passed: {type: boolean, source: schema}
+  rule_fields.programme_aggregate_percentage: {type: number, source: schema}
+  rule_fields.semester_9_internship_passed: {type: boolean, source: schema}
 
 # Clauses of rules.yml that are NOT executable here (policy questions about them are still answered from their text).
 not_compiled:
-  R10-ESE-ATT-SHORTAGE-FINE: {title: "ESE attendance shortage: fine and medical rules", reason: "multi-branch fine/medical decision table with no golden cases and ambiguous branches (FLAGS.md F-10); needs a human-written decision table"}
-  R17-SUPP-ATT: {title: "Attendance rules apply to supplementary exams", reason: "meta-rule that points at R08/R09/R10; field attendance_rules_met is derived and not in the schema"}
+  R17-SUPP-ATT: {title: "Attendance rules apply to supplementary exams", reason: "meta-rule that points at R08/R09/R10; field attendance_rules_met is derived"}
   R44-CIA-REPEAT-PROCEDURE: {title: "How to apply for a CIA repeat", reason: "procedure, not a condition on the record"}
   R46-CIA-REPEAT-WINDOWS: {title: "CIA repeat application windows", reason: "expected timeline only; no record field decides it"}
 
@@ -102,7 +105,7 @@ topics:
   mse_eligibility: {title: "Eligibility to write the Mid Semester Exam (MSE) of a course", needs_course: true, combine: all, clauses: [R01-MSE-ATT-75, R06-MSE-HALLTICKET, R07-EXAM-DRESS], phrases: {ELIGIBLE: "Eligible to write the MSE.", NOT_ELIGIBLE: "Not eligible to write the MSE."}}
   mse_repeat: {title: "Repeat MSE route: fee paid and attempt limit", needs_course: true, combine: all, clauses: [R02-MSE-REPEAT-FEE, R04-MSE-REPEAT-LIMIT], phrases: {ELIGIBLE: "Repeat MSE route is available.", NOT_ELIGIBLE: "Repeat MSE route is not available."}}
   mse_deputation: {title: "MSE missed on permitted deputation", needs_course: true, combine: all, clauses: [R05-MSE-DEPUTATION], phrases: {ELIGIBLE: "Exemption is decided by the authority.", NOT_ELIGIBLE: "The deputation exemption does not apply."}}
-  ese_eligibility: {title: "Eligibility to write the End Semester Exam (ESE) of a course", needs_course: true, combine: all, clauses: [R07-EXAM-DRESS, R08-ESE-ATT-OVERALL-85, R09-ESE-ATT-PER-COURSE-75, R11-ESE-NO-DUES, R12-ESE-HALLTICKET, R20-PSY-CIA-50, R27-ARCH-CIA-50], phrases: {ELIGIBLE: "Eligible to write the ESE.", NOT_ELIGIBLE: "Not eligible to write the ESE."}}
+  ese_eligibility: {title: "Eligibility to write the End Semester Exam (ESE) of a course", needs_course: true, combine: all, clauses: [R07-EXAM-DRESS, R08-ESE-ATT-OVERALL-85, R09-ESE-ATT-PER-COURSE-75, R10-ESE-ATT-SHORTAGE-FINE, R11-ESE-NO-DUES, R12-ESE-HALLTICKET, R20-PSY-CIA-50, R27-ARCH-CIA-50], shortage_clear: {by_clause: R10-ESE-ATT-SHORTAGE-FINE, clears: [R08-ESE-ATT-OVERALL-85, R09-ESE-ATT-PER-COURSE-75]}, phrases: {ELIGIBLE: "Eligible to write the ESE.", NOT_ELIGIBLE: "Not eligible to write the ESE."}}
   btech_practical: {title: "BTech practical component minimum for the theory ESE", needs_course: true, combine: all, clauses: [R25-BTECH-PRACTICAL-40], phrases: {ELIGIBLE: "Practical component requirement is met.", NOT_ELIGIBLE: "Practical component requirement is not met."}}
   course_pass: {title: "Pass criteria for a course (CIA, ESE, aggregate)", needs_course: true, combine: all, clauses: [R19-70-30-CIA-40, R21-PSY-PASS-BATCH, R22-MBA-PASS, R23-MCA-GROUP-PASS, R24-INTERDISC-MASTERS, R26-BTECH-PASS, R28-ARCH-PASS], phrases: {ELIGIBLE: "Pass criteria are met.", NOT_ELIGIBLE: "Pass criteria are not met."}}
   practical_ese: {title: "Practical ESE minimum", needs_course: true, combine: all, clauses: [R32-PRACTICAL-ESE-MIN], phrases: {ELIGIBLE: "Practical ESE minimum is met.", NOT_ELIGIBLE: "Practical ESE minimum is not met."}}
@@ -139,6 +142,42 @@ clauses:
      checks: [{f: semester_record.overall_attendance_percentage_last_working_day, op: ">=", v: 85}], status: golden}
   - {id: R09-ESE-ATT-PER-COURSE-75, kind: gate, title: "ESE per-course attendance minimum", see_also: R10-ESE-ATT-SHORTAGE-FINE,
      checks: [{f: course_record.course_attendance_percentage_last_working_day, op: ">=", v: 75}], status: no_golden}
+  - id: R10-ESE-ATT-SHORTAGE-FINE
+    kind: decision_table
+    title: "ESE attendance shortage: fine and medical rules"
+    checks: []
+    status: delegated_verified
+    note: "Compiled from proposals/R10_decision_table_DRAFT.md (DELEGATED (Suhaas) on 2026-12-31). Valid medical must take supplementary; fine uses attendance_fine_paid_before_last_working_day; R10 ELIGIBLE clears R08/R09 shortage in ese_eligibility."
+    decision_table:
+      rows:
+        - id: 1
+          when:
+            - {f: semester_record.overall_attendance_percentage_last_working_day, op: ">=", v: 85}
+            - {f: course_record.course_attendance_percentage_last_working_day, op: ">=", v: 75}
+          verdict: NOT_APPLICABLE
+          explanation: "no attendance shortage (overall at least 85 and course at least 75)."
+        - id: 2
+          when:
+            - {f: course_record.medical_case.claimed, op: "==", v: true}
+            - {f: course_record.medical_case.certificate_from_hospital, op: "==", v: true}
+            - {f: course_record.medical_case.days_after_return_to_college, op: "<=", v: 10}
+          verdict: NOT_ELIGIBLE
+          explanation: "valid medical case is treated as failed, takes the ESE as a supplementary, and counts as a chance."
+        - id: 3
+          when:
+            - {f: semester_record.overall_attendance_percentage_last_working_day, op: "<", v: 75}
+          verdict: NOT_ELIGIBLE
+          explanation: "overall attendance is below 75; fine cannot clear it, recorded as a backlog that counts as a chance."
+        - id: 4
+          when:
+            - {f: semester_record.attendance_fine_paid_before_last_working_day, op: "==", v: true}
+          verdict: ELIGIBLE
+          explanation: "attendance shortage cleared by fine of 10000 paid before the last academic working day."
+        - id: 5
+          when:
+            - {f: semester_record.attendance_fine_paid_before_last_working_day, op: "==", v: false}
+          verdict: NOT_ELIGIBLE
+          explanation: "attendance shortage fine of 10000 must be paid before the last academic working day (non-refundable)."
   - {id: R11-ESE-NO-DUES, kind: gate, title: "All dues cleared",
      checks: [{f: semester_record.dues.fees, op: "==", v: true}, {f: semester_record.dues.library, op: "==", v: true}, {f: semester_record.dues.hostel, op: "==", v: true}, {f: semester_record.dues.fines, op: "==", v: true}, {f: semester_record.dues.exam_fees, op: "==", v: true}, {f: semester_record.dues.transport, op: "==", v: true}, {f: semester_record.dues.lab, op: "==", v: true}],
      status: no_golden}

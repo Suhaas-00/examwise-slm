@@ -6,7 +6,7 @@ from pathlib import Path
 from .common import load_spec, load_json, flatten
 
 VALID_OPS = ('>=', '<=', '<', '>', '==', 'in', 'not_in', 'all>=')
-KINDS = ('gate', 'route', 'pass')
+KINDS = ('gate', 'route', 'pass', 'decision_table')
 INTENTS = ('check_eligibility', 'policy_question', 'out_of_scope')
 PH_RE = re.compile(r'\{(sid|course|sem|p)\}')
 VERDICTS = ('ELIGIBLE', 'NOT_ELIGIBLE', 'INSUFFICIENT_RECORD', 'REFER_TO_AUTHORITY', 'NOT_APPLICABLE')
@@ -69,6 +69,22 @@ def validate_rules(spec, schema, require_verified=False):
                 for n in _nums(c['v']):
                     if not re.search(rf'(?<![\d.]){re.escape(format(n, "g"))}(?![\d.])', blob):
                         E('E-INCONS-NUMBER', f"{cl['id']}: number {format(n, 'g')} does not appear anywhere in its rules.yml entry")
+        if cl.get('decision_table'):
+            rows = cl['decision_table'].get('rows') or []
+            if not rows:
+                E('E-DATA-004', f"{cl['id']}: decision_table must have at least one row")
+            for r in rows:
+                if r.get('verdict') not in VERDICTS:
+                    E('E-DATA-004', f"{cl['id']}: row {r.get('id')} bad verdict {r.get('verdict')}")
+                for c in r.get('when', []):
+                    if c['op'] not in VALID_OPS:
+                        E('E-DATA-004', f"{cl['id']}: unsupported op {c['op']}")
+                    for p in [c['f']] + ([c['v'].get('map_from') or c['v'].get('cmp_from')] if isinstance(c['v'], dict) else []):
+                        if p not in spec['fields']:
+                            E('E-INCONS-FIELD', f"{cl['id']}: field {p} is not in the compiled field registry")
+                    for n in _nums(c['v']):
+                        if not re.search(rf'(?<![\d.]){re.escape(format(n, "g"))}(?![\d.])', blob):
+                            E('E-INCONS-NUMBER', f"{cl['id']}: number {format(n, 'g')} does not appear anywhere in its rules.yml entry")
         if cl.get('pass_verdict') == 'REFER_TO_AUTHORITY' and not cl.get('authority'):
             E('E-DATA-004', f"{cl['id']}: REFER_TO_AUTHORITY needs authority")
     for p, m in spec['fields'].items():

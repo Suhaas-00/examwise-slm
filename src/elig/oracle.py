@@ -76,6 +76,32 @@ def _res(cid, verdict, text, missing=None):
     return {'clause': cid, 'verdict': verdict, 'missing': missing or [], 'explanation': text}
 
 
+def _decide_table(cl, facts):
+    """Evaluate a declarative first-match decision table clause (e.g. R10).
+    Checks missing fields lazily per row so non-applicable branches don't demand irrelevant inputs.
+    """
+    cid = cl['id']
+    tbl = cl['decision_table']
+    for row in tbl['rows']:
+        when = row.get('when', [])
+        missing = []
+        matched = True
+        for c in when:
+            known, ok, m = eval_cond(c, facts)
+            if not known:
+                missing = _uniq(missing + m)
+                matched = False
+            elif not ok:
+                matched = False
+                missing = []
+                break
+        if missing:
+            return _res(cid, 'INSUFFICIENT_RECORD', f"{cid}: cannot decide, missing {', '.join(short(p) for p in missing)}.", missing)
+        if matched:
+            return _res(cid, row['verdict'], f"{cid}: {row['explanation']}")
+    return _res(cid, 'INSUFFICIENT_RECORD', f'{cid}: cannot decide, no decision table row matched.', [])
+
+
 def decide(spec, clause_id, facts, found=True):
     """facts: {dotted path: value or None}. Returns {clause, verdict, missing, explanation}."""
     cl = spec['clauses_by_id'][clause_id]
@@ -96,6 +122,8 @@ def decide(spec, clause_id, facts, found=True):
     if cl.get('blocked'):
         k = cl['blocked']['key']
         return _res(cid, 'INSUFFICIENT_RECORD', f'{cid}: cannot decide, it needs {k}.', [k])
+    if cl.get('decision_table'):
+        return _decide_table(cl, facts)
     trig = cl.get('trigger', [])
     tres = [(c,) + eval_cond(c, facts) for c in trig]
     tfail = [c for c, known, ok, m in tres if known and not ok]
@@ -130,7 +158,14 @@ def _join(items):
 def aggregate(spec, topic_id, results):
     """results: ordered per-clause decide() dicts. Returns {verdict, clauses, missing, referral, explanation}."""
     t = spec['topics'][topic_id]
-    app = [r for r in results if r['verdict'] != 'NOT_APPLICABLE']
+    sc = t.get('shortage_clear')
+    cleared_ids = set()
+    if sc:
+        by_id = {r['clause']: r for r in results}
+        clearer = by_id.get(sc['by_clause'])
+        if clearer and clearer['verdict'] == 'ELIGIBLE':
+            cleared_ids = {cid for cid in sc['clears'] if by_id.get(cid, {}).get('verdict') == 'NOT_ELIGIBLE'}
+    app = [r for r in results if r['verdict'] != 'NOT_APPLICABLE' and r['clause'] not in cleared_ids]
     if not app:
         return {'verdict': 'NOT_APPLICABLE', 'clauses': [], 'missing': [], 'referral': [],
                 'explanation': 'No rule in this topic applies to this student.'}
@@ -142,6 +177,8 @@ def aggregate(spec, topic_id, results):
     referral = [r['clause'] for r in by('REFER_TO_AUTHORITY')]
     if verdict == 'ELIGIBLE':
         text = f"{t['phrases']['ELIGIBLE']} Checked: {', '.join(ids)}."
+        if cleared_ids:
+            text += f" Cleared by {sc['by_clause']}: {', '.join(sorted(cleared_ids))}."
     elif verdict == 'NOT_ELIGIBLE':
         text = t['phrases']['NOT_ELIGIBLE'] + ' ' + ' '.join(r['explanation'] for r in by('NOT_ELIGIBLE'))
         if by('INSUFFICIENT_RECORD'):

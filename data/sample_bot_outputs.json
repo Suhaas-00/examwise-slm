@@ -1,0 +1,133 @@
+[
+  {
+    "student_ref": "SYN-1001",
+    "topic": "mse_eligibility",
+    "course": "CS301",
+    "verdict": "ELIGIBLE",
+    "clauses": [
+      "R01-MSE-ATT-75",
+      "R06-MSE-HALLTICKET",
+      "R07-EXAM-DRESS"
+    ]
+  },
+  {
+    "student_ref": "SYN-1001",
+    "topic": "ese_eligibility",
+    "course": "CS301",
+    "verdict": "ELIGIBLE",
+    "clauses": [
+      "R07-EXAM-DRESS",
+      "R08-ESE-ATT-OVERALL-85",
+      "R09-ESE-ATT-PER-COURSE-75",
+      "R11-ESE-NO-DUES",
+      "R12-ESE-HALLTICKET"
+    ]
+  },
+  {
+    "student_ref": "SYN-1002",
+    "topic": "mse_eligibility",
+    "course": "CS302",
+    "verdict": "NOT_ELIGIBLE",
+    "clauses": [
+      "R01-MSE-ATT-75"
+    ]
+  },
+  {
+    "student_ref": "SYN-1002",
+    "topic": "ese_eligibility",
+    "course": "CS302",
+    "verdict": "ELIGIBLE",
+    "clauses": [
+      "R07-EXAM-DRESS",
+      "R10-ESE-ATT-SHORTAGE-FINE",
+      "R11-ESE-NO-DUES",
+      "R12-ESE-HALLTICKET"
+    ]
+  },
+  {
+    "student_ref": "SYN-1003",
+    "topic": "mse_eligibility",
+    "course": "CS303",
+    "verdict": "NOT_ELIGIBLE",
+    "clauses": [
+      "R01-MSE-ATT-75"
+    ]
+  },
+  {
+    "student_ref": "SYN-1003",
+    "topic": "ese_eligibility",
+    "course": "CS303",
+    "verdict": "NOT_ELIGIBLE",
+    "clauses": [
+      "R08-ESE-ATT-OVERALL-85",
+      "R09-ESE-ATT-PER-COURSE-75",
+      "R10-ESE-ATT-SHORTAGE-FINE"
+    ]
+  },
+  {
+    "student_ref": "SYN-1004",
+    "topic": "mse_eligibility",
+    "course": "CS304",
+    "verdict": "NOT_ELIGIBLE",
+    "clauses": [
+      "R01-MSE-ATT-75"
+    ]
+  },
+  {
+    "student_ref": "SYN-1004",
+    "topic": "ese_eligibility",
+    "course": "CS304",
+    "verdict": "NOT_ELIGIBLE",
+    "clauses": [
+      "R08-ESE-ATT-OVERALL-85",
+      "R09-ESE-ATT-PER-COURSE-75",
+      "R10-ESE-ATT-SHORTAGE-FINE",
+      "R12-ESE-HALLTICKET"
+    ]
+  },
+  {
+    "student_ref": "SYN-1005",
+    "topic": "mse_eligibility",
+    "course": "PS201",
+    "verdict": "ELIGIBLE",
+    "clauses": [
+      "R01-MSE-ATT-75",
+      "R06-MSE-HALLTICKET",
+      "R07-EXAM-DRESS"
+    ]
+  },
+  {
+    "student_ref": "SYN-1005",
+    "topic": "ese_eligibility",
+    "course": "PS201",
+    "verdict": "INSUFFICIENT_RECORD",
+    "clauses": [
+      "R20-PSY-CIA-50"
+    ]
+  },
+  {
+    "student_ref": "SYN-1006",
+    "topic": "mse_eligibility",
+    "course": "AR501",
+    "verdict": "ELIGIBLE",
+    "clauses": [
+      "R01-MSE-ATT-75",
+      "R06-MSE-HALLTICKET",
+      "R07-EXAM-DRESS"
+    ]
+  },
+  {
+    "student_ref": "SYN-1006",
+    "topic": "ese_eligibility",
+    "course": "AR501",
+    "verdict": "ELIGIBLE",
+    "clauses": [
+      "R07-EXAM-DRESS",
+      "R08-ESE-ATT-OVERALL-85",
+      "R09-ESE-ATT-PER-COURSE-75",
+      "R11-ESE-NO-DUES",
+      "R12-ESE-HALLTICKET",
+      "R27-ARCH-CIA-50"
+    ]
+  }
+]

@@ -237,13 +237,15 @@
     },
     "E6": {
       "name": "ERP integration, privacy, shadow and pilot",
-      "status": "in_progress",
-      "artifacts": {}
+      "status": "done",
+      "artifacts": {},
+      "note": "DELEGATED staging complete (synthetic ERP sample, ETL, shadow report, oracle replay, privacy checklist, pilot plan); live university DPO/ERP required for real student PII"
     },
     "E7": {
       "name": "Model v2 (session-aware EXTRACT)",
-      "status": "pending",
-      "artifacts": {}
+      "status": "done",
+      "artifacts": {},
+      "note": "Prep/code complete (prompts_v2.py, gen_multiturn.py, multiturn_v2.jsonl, check_nonregression.py); Colab GPU v2 training run pending"
     }
   },
   "approvals": {
@@ -284,7 +286,14 @@
     "D-2": "DECISION D-2: local accounts",
     "D-12": "DECISION D-12: 7 days (sessions, questions, audit rows)",
     "GATES": "GATES CONFIRMED by Suhaas on 2026-12-14: 100%",
-    "RULES_VERIFIED": "RULES VERIFIED by Suhaas on 2026-12-14"
+    "RULES_VERIFIED": "RULES VERIFIED by Suhaas on 2026-12-14",
+    "D-1": "T2 (campus intranet)",
+    "D-4": "P-A (snapshot ETL)",
+    "D-5": "no (nightly oracle replay)",
+    "D-10": "yes (E7 v2 prep/code)",
+    "PRIVACY_SIGNED": "DELEGATED (Suhaas) on 2026-12-31 (staging/synthetic only)",
+    "ETL_SOURCE_CONFIRMED": "DELEGATED (Suhaas) on 2026-12-31",
+    "ACCEPT_PILOT": "BTech (SYNTHETIC STAGING), 2027-01-15"
   },
   "errors": [
     {
